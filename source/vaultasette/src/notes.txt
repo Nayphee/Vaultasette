@@ -56,20 +56,21 @@ Any key while it packs shows how far
 it is.
 = The questions
 #Leave out unused blocks?
-Y saves tape and time. Deleted files
-are lost then.
+Y saves tape. Deleted files are lost.
 
 #A self-restoring tape?
-Y: the tape needs no other program. It
-takes about half a minute more.
+Y: it needs no program; 30 s longer.
 
 #The tape's speed
-Start with Normal. Use Turbo only on a
+Normal to start with. Turbo only on a
 deck and tape you have checked.
 
+#Pack it?
+Y: a shorter tape, but packing takes
+hours without a turbo. N: no wait.
+
 #Minutes a side
-45 for a C90. It asks for each side
-in time, on as many tapes as it needs.
+45 for a C90. It asks for each side.
 0: it goes on until you press STOP.
 = How long it takes
 #Tape, at most (when nothing packs)
@@ -83,6 +84,7 @@ A full 1541 disk takes 10 minutes or
 so on an Ultimate 64 at 64 MHz, where
 it packs harder too, and 1 to 2 hours
 on a C64 at 1 MHz.
+Not packed: the disk and the tape only
 
 #The disk, read or written
 1541: 2 minutes. 1571: 3 and a half.
@@ -170,7 +172,7 @@ top speed by themselves to pack.
 !the cassette port. A turbo set by hand
 !has to be at 1 MHz for a backup.
 
-#Vaultasette 1.1
+#Vaultasette 1.2
 #Copyright (c) 2026 Nathan Butcher,
 #driven by Claude Opus 5.6.
 #zlib licence

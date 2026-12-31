@@ -267,6 +267,7 @@ def begin(b, o):
     b.key('Y' if 'leave' in o else 'N')
     b.key('N')
     b.key('4')
+    b.key('Y')
     b.line('0')
     b.line('')
     b.space()

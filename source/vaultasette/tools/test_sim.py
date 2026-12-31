@@ -91,11 +91,12 @@ def headers():
     m.load(s['irqa'], b'\xa9\2\x60')
     for anyd, anyid, idok, sumok in itertools.product((0, 1), repeat=4):
         for d in [0, 1, 2, 255, 256, 1023, 1024, 32767, 32768, 65280, 65534, 65535] + [rnd.randrange(65536) for _ in range(20)]:
-            for at in (0x28c0, 0x28c1, 0x29c0, 0x38c0, 0x9000, 0x2ac0):
+            for at in (0x28c0, 0x28c1, 0x29c0, 0x38c0, 0x9000, 0x2ac0, 0x27ff, 0x07c0, 0xf500):
                 for fl in (0, 2, 0x84, 0x86, 0x44, rnd.randrange(256)):
                     want, i = rnd.randrange(65536), rnd.randrange(256)
                     seq = (want + d) & 0xffff
-                    h = [i if idok else (i + rnd.randrange(1, 256)) & 255, seq & 255, seq >> 8, at & 255, at >> 8, rnd.randrange(1, 18), fl]
+                    h = [i if idok else (i + rnd.randrange(1, 256)) & 255, seq & 255, seq >> 8, at & 255, at >> 8, rnd.choice([*range(1, 18)] * 2 + [0, 255]), fl]
+                    gap, low = rnd.random() < .1, rnd.choice((0x0c, 0x28))
                     x = 0xa5 if sumok else 0xa4
                     for b in h:
                         x ^= b
@@ -103,8 +104,10 @@ def headers():
                     m.load(s['want'], want.to_bytes(2, 'little'))
                     for k, v in (('id', i), ('anyid', anyid), ('anyd', anyd), ('lerr', 0)):
                         m.load(s[k], bytes([v]))
+                    m.load(s['minpg'], bytes([low]))
+                    m.s.io[0xd0d] = 0x81 | gap << 1     # (timer a's bit is always there)
                     m.call(s['hbyte@all'], x=8)
-                    if not sumok:
+                    if not sumok or gap:
                         w = 'none'
                     elif anyd:
                         w = 'load' if fl & 0x80 and at == 0x28c0 else 'none'
@@ -112,6 +115,8 @@ def headers():
                         w = 'none'
                     else:
                         w = 'load' if not d else 'missed' if d < 1024 else 'none'
+                    if w == 'load' and not (h[5] and low <= at >> 8 and (at >> 8) + h[5] <= 0xff):       # (nowhere a block goes)
+                        w = 'missed'
                     g = 'load' if m.s.a == 2 else 'missed' if m.s.mem[s['lerr']] else 'none'
                     if g == 'load':
                         g += '' if (m.s.mem[s['dptr'] + 1] | m.s.mem[s['dptr'] + 2] << 8, m.s.mem[s['dpages']]) == (at, h[5]) and (
@@ -356,11 +361,23 @@ def byhand():
     return n, bad
 
 
+def hours():
+    """what packing can take: every number of blocks, 342 an hour, rounded up"""
+    m, bad = machine(), 0
+    for n in range(1, 65536):
+        m.load(S['secs'], n.to_bytes(2, 'little'))
+        m.call(S['hours'])
+        bad += by(m, 'pkh') != n // 342 + 1 or by(m, 'secs', 2) != n
+    return 65535, bad
+
+
 def room():
     """a chunk that would not pack, with as many pulses as one can have, where a side ends: all that goes to tape is one run
     of blocks, each with the next number, and the chunk is all there on one side (in one go, or two if it begins one)"""
     n, bad = 0, 0
-    for ones, size in ((.5, 51456), (.77, 51456), (.79, 51456), (1, 51456), (1, 52000), (.77, 9000)):
+    speeds = [(name, *tape.SPEEDS[name]) for name in tape.SPEEDS]
+    cases = [(o, z, 0) for o, z in ((.5, 51456), (.77, 51456), (.79, 51456), (1, 51456), (1, 52000), (.77, 9000))] + [(1, 51456, k) for k in (1, 2, 3)] + [(1, 52000, 3)]
+    for ones, size, sp in cases:                # (a part that is not packed may be ones from end to end, at any speed)
         for left in (3600, 10):                 # (seconds left on the side: it fits, or it does not)
             r, m, seq, plays = random.Random(size), machine(), 700, []
             p = bytes(sum((r.random() < ones) << b for b in range(8)) for _ in range(size))
@@ -369,7 +386,7 @@ def room():
             m.load(S['desc'], bytes(32))
             m.load(S['map'], bytes(256))
             for k, v, w in (('ds_at', 0xff00 - size, 2), ('slenz', size, 2), ('sbeg', 0, 3), ('stored', 128, 1), ('cnum', 3, 2), ('seqb', seq - 48, 2), ('last', 0, 1),
-                            ('selfx', 0, 1), ('spd', 1, 1), ('spb', 18, 1), ('spm', 0, 1), ('side', 90, 1), ('sideu', 5396 - left, 2), ('tid', 0x37, 1), ('newside', 0, 1)):
+                            ('selfx', 0, 1), ('spd', sp, 1), ('spb', 18 * sp, 1), ('spm', speeds[sp][1] - 2, 1), ('side', 90, 1), ('sideu', 5396 - left, 2), ('tid', 0x37, 1), ('newside', 0, 1)):
                 f(k, v, w)
             f('turbo', 0)
             m.load(S['sktime'], b'\x60')
@@ -395,7 +412,7 @@ def room():
             except Done:
                 pass
             # (codes to pulses: 18 a speed, in sets of six: pulses of 2, 3 and 4 halves and more)
-            h = tape.SPEEDS['safe'][1]
+            h = speeds[sp][2]
             got, sides = [], []
             for b in plays:
                 bl = list(tape.Tape([tape.pulse(c % 18 % 6, 2 + c % 18 // 6, h) for c in b]).blocks())
@@ -407,13 +424,13 @@ def room():
             nums = [seq] * (want == 2) + list(range(seq, seq + len(got) - (want == 2)))      # (the side's end has the chunk's own number)
             if [x[0] for x in got] != nums or data != p or not want <= len(plays) <= 2 * want - 1 or want == 2 and (sides[0] != 1 or not got[0][1] & tape.SIDE):
                 bad += 1
-                print('room: %d bytes, %.0f%% ones, %d s left: blocks %s in %s turns' % (size, 100 * ones, left, [x[0] for x in got], sides))
+                print('room: %s, %d bytes, %.0f%% ones, %d s left: blocks %s in %s turns' % (speeds[sp][0], size, 100 * ones, left, [x[0] for x in got], sides))
     return n, bad
 
 
 if __name__ == '__main__':
     wrong = 0
-    all_ = (imgkind, spt, partsize, pbit, headers, findkind, status, prmin, names, byhand, room, packer, dense)
+    all_ = (imgkind, spt, partsize, pbit, headers, findkind, status, prmin, names, byhand, hours, room, packer, dense)
     want = [f for f in all_ if not sys.argv[1:] or f.__name__ in sys.argv[1:]]
     assert want, 'one of: ' + ' '.join(f.__name__ for f in all_)
     for f in want:

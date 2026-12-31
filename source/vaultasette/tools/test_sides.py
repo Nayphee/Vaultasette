@@ -98,7 +98,7 @@ class Set:
         else:
             open(src, 'wb').write(img)
         self.b = TB.Back(d, src, 1581 if 'image' in o else (1541, 1571, 1581, 2000)[kind], 'true' in o, 'ntsc' in o, o.get('machine', 'x64sc'), o.get('reu', 512))
-        self.b.simpack = 'pack' not in o
+        self.b.simpack = not {'pack', 'plain'} & set(o)
         self.b.s = {**self.b.s, **{k: dtbuild.program.reader[k] for k in ('sres', 'sback', 'sfirst', 'slost')}}
         go = self.go = object.__new__(TR.Run)
         go.v, go.s = self.b.v, {**dtbuild.restorer()[1], **dtbuild.program.verify}
@@ -124,6 +124,7 @@ class Set:
             b.key('Y' if 'leave' in o else 'N')
         b.key('Y' if 'self' in o else 'N')
         b.key(str(o.get('speed', 1)))
+        b.key('N' if 'plain' in o else 'Y')
         b.line(str(o.get('side', 5)))
         b.line('')
         b.until('waitrec')
@@ -306,6 +307,8 @@ CASES = {   # first: the part each side begins with
     'its own packer': (TWO, {'pack': 1, 'ends': {1: (1, .5)}}),
     'ran out at once': (TWO, {'side': 0, 'stop': {1: 0}, 'first': [0, 0], 'from': 1}),
     'a C128': (TWO, {'machine': 'x128', 'ends': {1: (1, .5)}}),
+    'not packed': (D41, {'plain': 1, 'self': 1, 'ends': {1: (2, .5)}}),
+    'not packed, two sides': (MIXED, {'plain': 1}),
     'made by 1.0': (D41, {'form': 1, 'turns': (1, 3)}),
     'made here': (D41, {'form': 2, 'turns': (1, 2)}),
 }

@@ -77,6 +77,45 @@ def dropout(o, d):
         b.close()
 
 
+def damaged(o, d):
+    """a block that is right by its check byte and is not to be taken: a gap in its data or in its header (both read as they were
+    written), or a header that says another place. seen, said, and on from the tape as it was"""
+    ps, _ = tape.tape(disk(fill=.09, seed=31), 'normal', None, tape.pack6502)
+    h, bl = tape.SPEEDS['normal'][1], list(tape.Tape(ps).blocks())
+    hd, data, at = bl[2]                        # (the disk's, the chunk's descriptor, then its stream)
+    assert not hd[6] & (tape.DISK | tape.CHUNK) and len(data) > 3800, bytes(hd).hex()
+    n, bad = len(tape.classes(bytes(hd))), list(ps)
+    if 'place' in o:
+        x = list(hd[:7])
+        x[4], x[5] = o['place'](x[4], x[5])
+        c = 0xa5
+        for b in x:
+            c ^= b
+        bad[at + 1:at + 1 + n] = [tape.pulse(k, 4, h) for k in tape.classes(bytes(x + [c]))]
+    else:
+        i, m = (at + 1, 4) if 'header' in o else (at + 1 + n + 5000, tape.SPEEDS['normal'][0])
+        while ps[i] != m * h + 8:               # (a one alone: what a gap is read as)
+            i += 1
+        assert i < at + 1 + n or 'header' not in o
+        bad[i] = 25 * h                         # (a longer one VICE's own tape port makes noise of)
+    f = [os.path.join(d, x) for x in ('bad.tap', 'good.tap')]
+    tape.tap_write(f[0], bad)
+    tape.tap_write(f[1], ps)
+    b, go = program(d, f[0])
+    try:
+        end = go.until('bye', 'taperr')
+        if end == 'bye':
+            return False, 'not seen'
+        b.deck(0)
+        b.monitor('detach 1')
+        b.monitor('attach "%s" 1' % f[1])
+        go.play(b.deck)
+        end = go.until('bye', 'taperr')
+        return end == 'bye', 'seen; then ' + end
+    finally:
+        b.close()
+
+
 def false(o, d):
     """before the disk's block a header that is none: its sum right, its flag the disk's, its address not. (found on a tape of
     the program's own: F5 went after such a one in the restorer's bytes, which it passes over, and the disk's never came)"""
@@ -100,7 +139,7 @@ def stopped(o, d):
     open(src, 'wb').write(img)
     b = TB.Back(d, src, 1541)
     try:
-        b.key('\x85'); b.line(''); b.key('N'); b.key('N'); b.key('2'); b.line('0'); b.line(''); b.space()
+        b.key('\x85'); b.line(''); b.key('N'); b.key('N'); b.key('2'); b.key('Y'); b.line('0'); b.line(''); b.space()
         b.until('loop0')
         n = b.v.checkpoint(b.s['loop0'])        # some way in: past the disk's block
         b.v.delete(n)
@@ -151,7 +190,7 @@ def turned(o, d):
     b = TB.Back(d, src, 1581)
     b.simpack = True
     try:
-        b.key('\x85'); b.line(''); b.key('Y'); b.key('N'); b.key('4'); b.line('5'); b.line(''); b.space()
+        b.key('\x85'); b.line(''); b.key('Y'); b.key('N'); b.key('4'); b.key('Y'); b.line('5'); b.line(''); b.space()
         b.until('wrchunk')
         b.until('rdchunk')
         b.v.write(b.s['sideu'], (294).to_bytes(2, 'little'))    # (4 min 54 of 5 gone)
@@ -207,7 +246,7 @@ def wound(o, d):
             bad.append(what + ': the motor is ' + ('on' if on else 'off'))
         b.until(at)                             # (or stuck)
     try:
-        b.key('\x85'); b.line(''); b.key('N'); b.key('N'); b.key('4'); b.line('0')
+        b.key('\x85'); b.line(''); b.key('N'); b.key('N'); b.key('4'); b.key('Y'); b.line('0')
         b.until('input')
         b.v.feed(b'\r')
         b.until('waitrec')
@@ -246,7 +285,7 @@ def sticks(o, d):
             if w not in text(v):
                 bad.append('not said: ' + w)
     try:
-        b.key('\x85'); b.line(''); b.key('N'); b.key('N'); b.key('4'); b.line('0')
+        b.key('\x85'); b.line(''); b.key('N'); b.key('N'); b.key('4'); b.key('Y'); b.line('0')
         b.until('input')
         b.deck(4)                               # (RECORD down all along: to the program it is a switch that sticks)
         b.v.feed(b'\r')
@@ -347,7 +386,7 @@ def held(o, d):
                     return False, bad[0]
         else:
             prog, go, says = 'waitrec@w', 'rdchunk', 'PRESS RECORD AND PLAY'
-            b.key('\x85'); b.line(''); b.key('N'); b.key('N'); b.key('4'); b.line('0')
+            b.key('\x85'); b.line(''); b.key('N'); b.key('N'); b.key('4'); b.key('Y'); b.line('0')
             b.until('input')
             b.v.feed(b'\r')
             b.until('waitrec@l')
@@ -404,7 +443,8 @@ def held(o, d):
 DECKS = {'as made': (0, 0, 0), '6% fast': (.06, .003, 4), '6% slow': (-.06, .003, 4), 'wow 1.5%': (0, .015, 4), 'jitter 4': (0, .003, 4)}
 CASES = {'%s, %s' % (s, k): (signal, {'speed': s, 'deck': v}) for s in ('safe', 'normal', 'fast', 'turbo') for k, v in DECKS.items()}
 SWEEP = {'sweep %s, jitter %d' % (s, j): (signal, {'speed': s, 'deck': (0, .003, j)}) for s in ('safe', 'normal', 'fast', 'turbo') for j in (4, 8, 10, 12, 16, 20, 24)}
-CASES.update({'a false header': (false, {'at': 0x9000}), 'a false header, 2': (false, {'at': 0x18c0}), 'a false header, 3': (false, {'at': 0x29c0}), 'a hole': (dropout, {}), 'cut and written twice': (dropout, {'twice': 1}), 'stopped in the writing': (stopped, {}), 'the end of a side': (turned, {}), 'the end of a side, a sticking switch': (turned, {'stick': 1}), 'wound first': (wound, {}), 'a sticking switch': (sticks, {}), 'SPACE held, a flicker': (held, {}), 'SPACE held, a sticking switch': (held, {'stick': 1}), 'SPACE twice, a flicker, F7': (held, {'check': 1})})
+CASES.update({'a false header': (false, {'at': 0x9000}), 'a false header, 2': (false, {'at': 0x18c0}), 'a false header, 3': (false, {'at': 0x29c0}), 'a gap in a block': (damaged, {}), 'a gap in a header': (damaged, {'header': 1}), 'a header of page 4': (damaged, {'place': lambda p, n: (4, n)}), 'a header of 0 pages': (damaged, {'place': lambda p, n: (p, 0)}), 'a header past the end': (damaged, {'place': lambda p, n: (0xfc, n)}),
+    'a hole': (dropout, {}), 'cut and written twice': (dropout, {'twice': 1}), 'stopped in the writing': (stopped, {}), 'the end of a side': (turned, {}), 'the end of a side, a sticking switch': (turned, {'stick': 1}), 'wound first': (wound, {}), 'a sticking switch': (sticks, {}), 'SPACE held, a flicker': (held, {}), 'SPACE held, a sticking switch': (held, {'stick': 1}), 'SPACE twice, a flicker, F7': (held, {'check': 1})})
 if TB.KERNAL:
     CASES['wound first, other KERNAL'] = (wound, {'jd': 1})
 

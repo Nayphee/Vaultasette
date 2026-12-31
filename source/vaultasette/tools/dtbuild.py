@@ -229,7 +229,7 @@ FIXED = {'frsec': 0, 'frnew': 3, 'frkrn': 6, 'skeep': 7, 'sktime': 10, 'sendck':
 def verify(vpar):
     """what reads a side's end back (vfy.asm), in place of the restorer's start: (from $2c00, to a page's end; its symbols)"""
     s = restorer()[1]
-    names = ('nmi stuck anyid anyd ready paused id dh_mag dhseq byex askset mkcrc cls m_title print scron chunk chseq askplay qtime ev loadon lerr quiet dptr'
+    names = ('nmi stuck anyid anyd ready paused id dh_mag dhseq byex askset mkcrc cls m_title print scron chunk chseq askplay qtime ev loadon lerr quiet dptr minpg'
              ' f_chunk pause m_check sound back gbk getkey clrmsg dec2 t0 t1 p0').split()
     prg, v = assemble('vpar = %d\n' % vpar + ''.join('%s = %d\n' % (k, s[k]) for k in names) + texts(read('vfy.asm')))
     assert prg[:2] == b'\0\x2c' and v['vend'] <= 0x3100 and all(v['vplace'] >> 8 == v['vplace'] + 7 >> 8 for _ in '1'), 'vfy.asm reaches $%04x' % v['vend']
@@ -367,6 +367,7 @@ def program():
     """(the .prg, its symbols)"""
     import build as B
     im, r, pages, over = restorer()
+    assert pages == im[r['minpg'] - 0x800] - 8, 'core.asm: minpg'
     bt = boot()
     blob = bt['header'] + bt['data'] + im
     head = len(bt['header']) + len(bt['data'])

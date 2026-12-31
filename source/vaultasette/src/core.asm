@@ -98,7 +98,14 @@ dnext   lda nbt-8,y
         sta dpos+1
         jmp irqa
 
+; the check byte. a tape stopped in the block, or a hole in it, leaves noise
+; after it, and noise fits one time in 256. (SlopLoad 1.0-rc25.) but no pulse
+; is longer than 14 quanta, and timer b, which each edge starts again, has run
+; out after a longer one: bit 1 of $dd0d says so until it is read
 dcheck  cmp dsum+1
+        bne dbad
+        lda $dd0d
+        and #2
         bne dbad
         inc want
         bne @a
@@ -133,6 +140,7 @@ pilot   cpx #12
         beq @go
         cmp #80
         bne @x
+        lda $dd0d               ; (timer b's flag cleared, for hbyte)
         lda $dc07               ; 256h + 512 cycles, counted down from $ff7f:
         eor #$ff                ; the high byte rounds
         sbc #3                  ; (c set) less 2, and 1 for the latch
@@ -189,6 +197,9 @@ hbyte   ldx hidx
         dex
         bne @c
         cmp #$a5
+        bne @no
+        lda $dd0d               ; (a gap in it: its address may be any)
+        and #2
         beq @good
 @no     jmp prst                ; (not a header)
 @good   lda anyd                ; the disk's block looked for: any id, any
@@ -220,12 +231,18 @@ hbyte   ldx hidx
         lda hbuf+2
         cmp want+1
         bne @other
+        lda hbuf+5              ; a damaged one that fits by chance is not to
+        beq @miss               ; write over the loader, or round to page 0
+        sta dpages
+        clc
+        adc hbuf+4
+        bcs @miss
+        lda hbuf+4
+        cmp minpg
+        bcc @miss
+        sta dptr+2
         lda hbuf+3
         sta dptr+1
-        lda hbuf+4
-        sta dptr+2
-        lda hbuf+5
-        sta dpages
         lda #0
         sta dsum+1
         sta dpos+1
@@ -249,7 +266,7 @@ hbyte   ldx hidx
         sbc want+1
         cmp #4
         bcs @ig
-        lda #1
+@miss   lda #1
         sta lerr
 @ig     jmp prst
 
@@ -257,6 +274,7 @@ want    word 0                  ; the next block's number
 id      byte 0                  ; the tape's id
 anyid   byte 1                  ; not 0: any id will do (the restorer's block)
 anyd    byte 0                  ; not 0: only the disk's block will do
+minpg   byte $0c                ; no block loads below this page (the core's end; rgo: the restorer's)
 ev      byte 0                  ; the flags of the blocks in, or-ed
 goods   byte 0                  ; blocks in
 lerr    byte 0                  ; not 0: a bad or missed block

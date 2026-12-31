@@ -58,6 +58,8 @@ rgo     cld
         sta chunk+1
         sta paused
         sta ready
+        lda #>dhdr              ; (nothing loads over the restorer from now on)
+        sta minpg
         lda #1
         sta anyd
         jsr cls

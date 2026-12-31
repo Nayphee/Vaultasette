@@ -305,7 +305,11 @@ pgwork  lda #<p_work
         ldx #4
         jsr bar
         jsr disktap
-        jmp used
+        lda plain
+        beq @u
+        ldx #r_key              ; (there is no packing to look at)
+        jsr wipe
+@u      jmp used
 
 ; disktap: the values of the four rows: the name, the disk, the tape (and used)
 disktap ldx #4
@@ -434,7 +438,7 @@ p_done  at 1,18,"{20*17}Done",14r
         done
 w_menu  at 4,7,"{62*26}",12
         at 5,7,"{a0}",12
-        at 5,8," Vaultasette 1.1      A ",1r
+        at 5,8," Vaultasette 1.2      A ",1r
         at 5,32,"{a0}",12
         at 6,7,"{a0}",12
         at 6,8," Disk to tape backup    ",14r

@@ -37,7 +37,9 @@ stock C64 can unpack each one in place.
   chained 369,119; chained with the links apart 364,370 (-2.1%). 100
   sectors a chunk: +2%. 250: too big for a 512 KB REU (and 200 for the
   memory of a C64 that unpacks it in place).
-- A chunk that does not pack is stored as it is.
+- A chunk that does not pack is stored as it is. So is every one if the
+  user wants no packing (`plain`, from release 1.2): the descriptor says
+  which it is, and the restorer always knew both.
 - CRC-16 (CCITT, start $ffff) of the stream and of the payload.
 - Track 1 has a blank pattern of its own in the descriptor: a 1541's
   format fills that track with `00 01 01...` and the others with
@@ -89,6 +91,41 @@ and F5 and F7 never found it on 48 of 64 self-restoring tapes at TURBO, 2
 of 24 at FAST and 0 of 36 at NORMAL (tapes of the PC model, each with
 another id; LOAD read them: it passes nothing over). Now its address has to be right too, and a block
 only counts as missed if its number is at most 1,023 past the one wanted.
+
+**A damaged header that fits.** The same one byte lets 1 in 256 damaged
+headers through. If its address or its pages were what was hurt, the block
+went wherever that said: over the loader, the restorer or page 0, and the
+C64 hung (`test_tape.py "a header"`: 1.1's loader does, on all three). From
+1.2 a block that begins below `minpg` ($0c00 while the restorer itself
+loads, $2800 from then on), has no pages, or goes past $ffff is a tape
+error.
+
+**A gap.** A tape that stops in a block leaves noise in the rest of it, and
+noise fits the check byte 1 time in 256. The crc of the whole chunk found
+that, but only at the chunk's end, and then all of it had to be read again.
+From 1.2 the loader looks at timer B's flag, as SlopLoad does from its
+1.0-rc25 on: it runs out only after a pulse of more than 17 quanta, and the
+longest there is has 14. A gap in a header makes it none, one in the data a
+bad block.
+
+**The check byte stays an xor.** SlopLoad's is a sum since 1.0-rc30, as its
+two bits a pulse let a lost edge shift a run of equal bytes by whole pairs,
+which an xor doesn't see (1 block in 8). Here a lost edge changes how many
+bits there are. In 77,000 simulated blocks with one edge lost or one too
+many (runs of one, two and eight bytes, and mixed ones) the xor passed 152
+wrong ones and the sum 124: 0.2% each, and the chunk's crc is behind both.
+So the format is the one of 1.1.
+
+## Packing or not
+
+`askpack` shows what packing can cost before it asks. `depth`, set once at
+the start by timing the CPU against the raster, is 255 on a machine of four
+times a C64's speed or more and 32 otherwise. That decides what RETURN
+means and if the warning shows. The hours are the blocks over 342, rounded
+up: 200 blocks took 36 minutes at 1 MHz at the most (the simulator, eleven
+parts of real disks), so it is an upper bound. A C128 at 2 MHz gets the
+warning with the same hours, though it takes less: that was not timed.
+`test_sim.py hours` tries all 65,535 numbers of blocks.
 
 ## Tapes
 
@@ -180,7 +217,9 @@ Measured in VICE: every pilot within 1 cycle of its nominal length.
 A chunk has to be made whole before it goes out: only then is it known if
 it fits the side. A packed one has 4.1 pulses a byte and always fits banks 1
 to 5. A stored one can have up to 8 (many 1 bits), but then the packer's
-banks 6 and 7 are free, and it may go on into those. Before 2026-12-25 it
+banks 6 and 7 are free, and it may go on into those. (From 1.2 a part can
+be all ones, with the packing left out: 411,648 pulses for a full one, and
+banks 1 to 7 up to $7000 have room for 421,888.) Before 2026-12-25 it
 went out in two parts; if the second did not fit the side, the blocks of the
 first came again on the next side with other data under their numbers, and
 the restore could not get past them. (`test_sim.py room`: with 77 to 79% of

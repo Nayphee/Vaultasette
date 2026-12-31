@@ -1,9 +1,10 @@
-# Vaultasette 1.1
+# Vaultasette 1.2
 
 Backs up a disk to cassette on a C64. It reads a drive, a CMD partition or
-a disk image file, packs it with greygoo at speed 0 and writes a turbo
-tape. The tape holds the data only, or restores itself: LOAD and RUN it,
-and it asks for a disk to write to while the tape goes on loading.
+a disk image file, packs it with greygoo at speed 0 (or leaves it as it
+is) and writes a turbo tape. The tape holds the data only, or restores
+itself: LOAD and RUN it, and it asks for a disk to write to while the tape
+goes on loading.
 
 ![The pages of the program](screens/vaultasette-screens.png)
 
@@ -79,13 +80,17 @@ file as the .d64.
    speed.
 4. **The speed.** After it the program shows the blocks to save and the
    most tape they can take.
-5. **Minutes a side.** 45 for a C90. It stops before the side ends, has
+5. **Pack it?** Y makes the tape shorter: how much depends on the disk. N
+   puts the blocks on tape as they are, with no packing to wait for. If
+   the program finds no turbo it says how many hours the packing can take,
+   and RETURN means N. With a fast one RETURN means Y.
+6. **Minutes a side.** 45 for a C90. It stops before the side ends, has
    you [read its end back](#more-than-one-side), and asks for the next
    one, on as many cassettes as it takes. 0: no limit.
-6. **Set the tape.** The screen shows the deck's keys, and lights the ones
+7. **Set the tape.** The screen shows the deck's keys, and lights the ones
    to press. The motor runs while any of them is down, so wind to where the
    backup is to start. STOP, then SPACE on the C64.
-7. Only then it asks for RECORD and PLAY. Leave them down to the end: the
+8. Only then it asks for RECORD and PLAY. Leave them down to the end: the
    motor stops while it reads and packs. Any key shows how far the packing
    is. When it says Done the motor is off, and the keys can wait.
 
@@ -149,11 +154,15 @@ part it wants.
 | a full .d81, 3,200 blocks | 21 | 16 |
 | a full 16 MB partition, 65,280 blocks | 6 h 56 (5 C90s) | 5 h 20 (4 C90s) |
 
-Halve it for a disk that packs to half.
+Halve it for a disk that packs to half. These are for a backup that isn't
+packed, too. (One of nothing but $FF bytes is the exception: 17% longer at
+Fast, 28% at Turbo.)
 
 ### How long it takes
 
-Packing is the slow part. Eleven full parts (200 blocks each) of real disks:
+Packing is the slow part, and it can be left out (**Pack it?** N): then a
+backup takes the time to read the disk and to write the tape. Eleven full
+parts (200 blocks each) of real disks:
 
 | | a part | a full D64 | a full 16 MB partition |
 |---|---|---|---|
@@ -234,9 +243,10 @@ A self-restoring tape resets the C64 at the end.
 After a tape error: rewind a little, STOP, SPACE, then PLAY. It takes up
 again at the part it wants. If the side has ended there, put in the next.
 
-**Tapes and versions.** 1.1 restores and checks the tapes 1.0 made. A data
-tape made by 1.1 needs 1.1: 1.0 stops after its first part. A self-restoring
-tape brings its own restorer, and needs neither.
+**Tapes and versions.** 1.2 restores and checks the tapes 1.0 and 1.1 made.
+A data tape made by 1.2, packed or not, can be restored with 1.1 as well.
+1.0 stops after its first part. A self-restoring tape brings its own
+restorer, and needs none of them.
 
 ## What it was tested on
 
@@ -247,8 +257,11 @@ original. The programs that run in a 1541 or 1571 were also run on a VICE
 changed to hold a byte from the disk until it is read, as real drives do.
 For the sides, each one was recorded on a tape of its own, the tapes were
 cut in the middle of a part, and the disk restored from what was left: from
-drives, a partition and an image file, on up to four sides.
-The JiffyDOS cases last ran before 1.0. What 1.1 adds has not run with it.
+drives, a partition and an image file, on up to four sides. Backups that
+are not packed were made from a 1541, a 1571 and a 1581 disk, a native
+partition and an image file, as data and as self-restoring tapes.
+The JiffyDOS cases last ran before 1.0. What 1.1 and 1.2 add has not run
+with it.
 
 **On a real machine** (an Ultimate 64 with a datasette, and a JiffyDOS ROM
 in its built-in 1541) two earlier builds had a full pass each, at Normal
@@ -259,7 +272,7 @@ way.
 
 **Not yet on a real machine:**
 
-- this build, and reading a side's end back
+- this build, reading a side's end back, and a backup that isn't packed
 - the drive program that reads a disk fast
 - the drive program that writes one fast. An earlier form of it failed on
   the Ultimate: it took its own good writing for bad, and the disk was

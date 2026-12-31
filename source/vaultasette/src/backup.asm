@@ -406,17 +406,18 @@ backup  jsr pgask
         jsr ans
         jsr prspd
         jsr esttape
+        jsr askpack
 @sd     lda #<p_line            ; (a long answer goes on over the next row, and
         ldy #>p_line            ; the KERNAL moves those below it down)
         jsr put
         ldx #r_key
         jsr wipe
-        ldx #18
+        ldx #20
 @sw     stx t4
         jsr wipe
         ldx t4
         dex
-        cpx #16
+        cpx #18
         bcs @sw
         lda #<m_side
         ldy #>m_side
@@ -432,7 +433,7 @@ backup  jsr pgask
         cmp #5
         bcc @sd
 @sd0    sta side
-        ldx #17
+        ldx #19
         lda #<m_name
         ldy #>m_name
         jsr askat
@@ -575,7 +576,8 @@ esttape jsr totsec
         lda trks
         cmp wk
         bcs @c
-@say    ldx #13                 ; (over "counting")
+@say    jsr hours
+        ldx #13                 ; (over "counting")
         jsr rowat
         lda #5
         jsr chrout
@@ -631,14 +633,86 @@ totsec  lda #0
         bne @s
         rts
 
-; yesno: a: 1 for y, 0 for n (shown)
-yesno   jsr getin
+; askpack: is it to be packed? return is yes on a machine of four times a C64's
+;          speed or more (init measured it), and no on others: those are told
+;          how long it can take
+askpack ldx depth
+        inx
+        beq @f
+        ldx #16
+        lda #<m_1mhz
+        ldy #>m_1mhz
+        jsr askat
+        lda turbo
+        cmp #3
+        bne @n
+        ldx #16                 ; (a C128 is not quite as slow)
+        lda #<m_2mhz
+        ldy #>m_2mhz
+        jsr askat
+@n      lda #<m_slow
+        ldy #>m_slow
+        jsr print
+        lda pkh
+        ldx #0
+        jsr prdec
+        lda #<m_hour
+        ldy #>m_hour
+        jsr print
+        ldx pkh
+        dex
+        beq @o
+        lda #$53                ; (hours)
+        jsr chrout
+@o      ldx #15
+        lda #<m_pakn
+        ldy #>m_pakn
+        jsr askat
+        lda #0
+        beq @a                  ; (always)
+@f      ldx #15
+        lda #<m_paky
+        ldy #>m_paky
+        jsr askat
+        lda #1
+@a      jsr yesnor
+        eor #1
+        sta plain
+        ldx #16
+        jmp wipe
+
+; hours: pkh = the most that packing secs blocks takes at 1 MHz: 342 an hour
+hours   lda secs
+        sta t0
+        lda secs+1
+        sta t1
+        lda #0
+        sta pkh
+@l      inc pkh
+        lda t0
+        sec
+        sbc #<342
+        sta t0
+        lda t1
+        sbc #>342
+        sta t1
+        bcs @l
+        rts
+
+; yesno: a: 1 for y, 0 for n (shown).  yesnor: and return for what a is
+yesno   lda #$ff                ; (return is no answer)
+yesnor  sta yn
+@g      jsr getin
         ldx #1
         cmp #$59
         beq @x
         dex
         cmp #$4e
-        bne yesno
+        beq @x
+        cmp #13
+        bne @g
+        ldx yn
+        bmi @g
 @x      stx yn
         jsr ans
         lda yn
@@ -1376,9 +1450,14 @@ packit  lda n
         ldx #0
         jsr bar
         ldx #r_note
-        lda #<m_pack
+        lda plain
+        beq @p
+        lda #<m_make
+        ldy #>m_make
+        bne @p1                 ; (always)
+@p      lda #<m_pack
         ldy #>m_pack
-        jsr askat
+@p1     jsr askat
         lda cnum
         clc
         adc #1
@@ -1417,6 +1496,8 @@ packit  lda n
         sta crcp
         lda crc+1
         sta crcp+1
+        lda plain
+        bne @store              ; (it is not to be packed)
         jsr pack
         bcs @store              ; (it does not pack)
         lda total+1             ; no shorter?
@@ -1675,6 +1756,8 @@ reutop  byte 8                  ; the bank a stream has to end before
 depth   byte 32                 ; places the packer looks at for each match
 isimg   byte 0
 leave   byte 0                  ; 1: unused blocks are left out
+plain   byte 0                  ; 1: nothing is packed
+pkh     byte 0                  ; hours
 selfx   byte 0
 spd     byte 0
 spb     byte 0                  ; the speed's codes, its data's pulse set
@@ -1794,6 +1877,20 @@ m_scno  byte $96
         byte 0
 m_self  text "A self-restoring tape?    Y/N"
         byte 0
+m_paky  text "Pack it? (RETURN: yes)    Y/N"
+        byte 0
+m_pakn  text "Pack it? (RETURN: no)     Y/N"
+        byte 0
+m_1mhz  byte $9e
+        text "No turbo"
+        byte 0
+m_2mhz  byte $9e
+        text "At 2 MHz"
+        byte 0
+m_slow  text ": packing can take "
+        byte 0
+m_hour  text " hour"
+        byte 0
 m_speed text "The tape's speed"
         byte 13
         text "1 Safe  2 Normal  3 Fast  4 Turbo"
@@ -1834,6 +1931,8 @@ m_gone  byte $96
         text "RETURN: go on   RUN/STOP: give up"
         byte 0
 m_read  text "Reading track "
+        byte 0
+m_make  text "Making part "
         byte 0
 m_pack  text "Packing part "
         byte 0

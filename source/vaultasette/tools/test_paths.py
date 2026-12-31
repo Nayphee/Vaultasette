@@ -131,7 +131,7 @@ def stop(d):
     def ask():
         b.key('\x85')
         b.line('')
-        for k in 'YN4':
+        for k in 'YN4Y':
             b.key(k)
         b.line('0')
         b.line('')
@@ -263,6 +263,7 @@ def gone(d, image):
         b.line('DISK.D64') if image else b.key('Y')
         b.key('N')
         b.key('4')
+        b.key('Y')
         b.line('0')
         b.line('')
         b.space()
@@ -396,6 +397,7 @@ def giveup(d):
         b.key('Y')
         b.key('N')
         b.key('4')
+        b.key('Y')
         b.line('0')
         b.line('')
         b.space()

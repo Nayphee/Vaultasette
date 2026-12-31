@@ -35,14 +35,16 @@ def backup(d, got):
     b = TB.Back(d, src, 1541)
     b.simpack = True
     try:
-        b.until('menu@k')
+        b.until('getin')                        # (not menu@k: it may be there already)
         got('menu', b.v)
         b.key('\x85')
         b.until('input')
         got('which drive', b.v)
         b.line('', True)
-        for k in 'YY2':
-            b.key(k)
+        b.key('Y')
+        b.key('Y')
+        b.key('2')
+        packask(b, got)
         b.line('45')
         b.until('input')
         got('every question', b.v)
@@ -77,7 +79,20 @@ def backup(d, got):
         b.key(' ')
         b.key('\x85')
         b.line('')
-        for k in 'NN4':
+        for k in 'YN4N':
+            b.key(k)
+        b.line('0')
+        b.line('')
+        b.space()
+        b.until('packit@p1')
+        b.until('hide')
+        got('it is not packed', b.v)
+        assert b.until('back2', 'pack') == 'back2'
+        b.deck(0)
+        b.key(' ')
+        b.key('\x85')
+        b.line('')
+        for k in 'NN4Y':
             b.key(k)
         b.line('0')
         b.line('')
@@ -91,6 +106,38 @@ def backup(d, got):
         b.close()
 
 
+def packask(b, got):
+    """the question if it is to be packed: what RETURN is on a fast machine and on a slow one. (left with yes)"""
+    v, s = b.v, b.s
+    for fast in (0, 1):
+        b.until('getin')
+        assert fast or (v.read(s['depth'], 1)[0], v.read(s['pkh'], 1)[0]) == (32, 2)
+        got('Pack it, on a %s machine' % ('fast' if fast else 'slow'), v)
+        sp = v.registers()['SP']
+        for k in b'x \r':                      # (only the last one is an answer)
+            assert v.registers()['SP'] == sp
+            v.feed(bytes([k]))
+            b.until('getin@x')
+            if k != 13:
+                b.until('getin')
+        b.until('wipe')
+        assert v.read(s['plain'], 1)[0] == 1 - fast, 'RETURN on a %s machine' % ('fast' if fast else 'slow')
+        if not fast:                            # (a C128's words, a partition's hours, one hour)
+            for tb, h in ((3, 191), (0, 1)):
+                v.write(s['turbo'], bytes([tb]))
+                v.write(s['pkh'], bytes([h]))
+                b.regs(PC=s['askpack'])         # (its return address is still there)
+                b.until('getin')
+                got('Pack it, %d hours, turbo %d' % (h, tb), v)
+                v.feed(b'N')
+                b.until('wipe')
+            # (VICE has no fast one: as init leaves it there, asked once more)
+            v.write(s['depth'], b'\xff')
+            v.write(0x400 + 16 * 40, b' ' * 40)
+            b.regs(PC=s['askpack'])             # (its return address is still there)
+    v.write(s['depth'], b'\x20')
+
+
 def sides(d, got):
     """a side's end: read back, good; not heard; a part that came wrong; what the next side begins with"""
     src = os.path.join(d, 'src.d81')            # (two chunks: test_tape.py turned)
@@ -101,7 +148,7 @@ def sides(d, got):
     go = object.__new__(T.Run)
     go.v, go.s = b.v, {**dtbuild.restorer()[1], **dtbuild.program.verify}
     try:
-        b.key('\x85'); b.line(''); b.key('Y'); b.key('N'); b.key('4'); b.line('5'); b.line(''); b.space()
+        b.key('\x85'); b.line(''); b.key('Y'); b.key('N'); b.key('4'); b.key('Y'); b.line('5'); b.line(''); b.space()
         b.until('wrchunk')
         b.until('rdchunk')
         b.v.write(b.s['sideu'], (294).to_bytes(2, 'little'))    # (4 min 54 of 5 gone)
@@ -168,13 +215,13 @@ def other(d, got):
     for k, o in (('no REU', {'reu': 0}), ('a SuperCPU', {'machine': 'xscpu64'}), ('a C128', {'machine': 'x128'})):
         b = TB.Back(d, src, 1541, **o)
         try:
-            b.until('menu@k')
+            b.until('getin')
             got(k, b.v)
         finally:
             b.close()
     b = TB.Back(d, src, 1541)
     try:                                        # (VICE has no such machine: as init leaves it there, test_sim.py byhand)
-        b.until('menu@k')
+        b.until('getin')
         b.v.write(b.s['byhand'], b'\1')
         b.v.write(b.s['reuok'], b'\0')
         b.regs(PC=b.s['menu'])

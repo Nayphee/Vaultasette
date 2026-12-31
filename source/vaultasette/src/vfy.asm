@@ -35,6 +35,8 @@ vstart  sei
         sta anyd
         sta ready
         sta vst
+        lda #$28                ; (dhdr's page)
+        sta minpg
         lda #1
         sta paused
         lda vid

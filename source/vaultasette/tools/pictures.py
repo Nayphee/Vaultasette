@@ -11,7 +11,8 @@ from vicerun import TestVice, DATA
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', 'screens')
-PAGES = ('backup: menu', 'backup: every question', 'backup: the tape to be set', 'backup: RECORD and PLAY', 'backup: it reads', 'backup: done',
+PAGES = ('backup: menu', 'backup: Pack it, on a slow machine', 'backup: every question', 'backup: the tape to be set', 'backup: RECORD and PLAY',
+         'backup: it reads', 'backup: it is not packed', 'backup: done',
          'sides: to be wound back', 'sides: the next side',
          'restore: four drives', 'restore: to a file', 'restore: no drive can take it', 'restore: all of it back')
 RGB = [tuple(int(x, 16) for x in l.split()[:3]) for l in open(os.path.join(DATA, 'C64', 'pepto-pal.vpl')) if re.match(r'[0-9A-Fa-f]{2} ', l)]

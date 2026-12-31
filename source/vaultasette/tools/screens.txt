@@ -8,7 +8,7 @@ border 0, background 0, letters 16, picture 1
   |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
  4|       ⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢       |
   |       cccccccccccccccccccccccccc       |
- 5|         Vaultasette 1.1      A         |
+ 5|         Vaultasette 1.2      A         |
   |       shhhhhhhhhhhhhhhhhhhhhhhhs       |
  6|         Disk to tape backup            |
   |       suuuuuuuuuuuuuuuuuuuuuuuus       |
@@ -48,6 +48,108 @@ border 0, background 0, letters 16, picture 1
   | fffff ffff                             |
 22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
   | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+== backup: Pack it, on a slow machine
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette             Back up a disk |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| Found: 1541 disk, 35 tracks            |
+  | ffffff 1111 11111 11 111111            |
+ 6| Leave out unused blocks?  Y/N   Yes    |
+  | fffff fff ffffff fffffff  fff   111    |
+ 8| A self-restoring tape?    Y/N   Yes    |
+  | f ffffffffffffff fffff    fff   111    |
+10| The tape's speed                Normal |
+  | fff ffffff fffff                111111 |
+11| 1 Safe  2 Normal  3 Fast  4 Turbo      |
+  | f ffff  f ffffff  f ffff  f fffff      |
+13| 683 blocks: at most 6 min of tape      |
+  | 111 1111111 11 1111 1 111 11 1111      |
+15| Pack it? (RETURN: no)     Y/N          |
+  | ffff fff ffffffff fff     fff          |
+16| No turbo: packing can take 2 hours     |
+  | 77 777777 7777777 777 7777 7 77777     |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+== backup: Pack it, 191 hours, turbo 3
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette             Back up a disk |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| Found: 1541 disk, 35 tracks            |
+  | ffffff 1111 11111 11 111111            |
+ 6| Leave out unused blocks?  Y/N   Yes    |
+  | fffff fff ffffff fffffff  fff   111    |
+ 8| A self-restoring tape?    Y/N   Yes    |
+  | f ffffffffffffff fffff    fff   111    |
+10| The tape's speed                Normal |
+  | fff ffffff fffff                111111 |
+11| 1 Safe  2 Normal  3 Fast  4 Turbo      |
+  | f ffff  f ffffff  f ffff  f fffff      |
+13| 683 blocks: at most 6 min of tape      |
+  | 111 1111111 11 1111 1 111 11 1111      |
+15| Pack it? (RETURN: no)     Y/N          |
+  | ffff fff ffffffff fff     fff          |
+16| At 2 MHz: packing can take 191 hours   |
+  | 77 7 7777 7777777 777 7777 777 77777   |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+== backup: Pack it, 1 hours, turbo 0
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette             Back up a disk |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| Found: 1541 disk, 35 tracks            |
+  | ffffff 1111 11111 11 111111            |
+ 6| Leave out unused blocks?  Y/N   Yes    |
+  | fffff fff ffffff fffffff  fff   111    |
+ 8| A self-restoring tape?    Y/N   Yes    |
+  | f ffffffffffffff fffff    fff   111    |
+10| The tape's speed                Normal |
+  | fff ffffff fffff                111111 |
+11| 1 Safe  2 Normal  3 Fast  4 Turbo      |
+  | f ffff  f ffffff  f ffff  f fffff      |
+13| 683 blocks: at most 6 min of tape      |
+  | 111 1111111 11 1111 1 111 11 1111      |
+15| Pack it? (RETURN: no)     Y/N          |
+  | ffff fff ffffffff fff     fff          |
+16| No turbo: packing can take 1 hour      |
+  | 77 777777 7777777 777 7777 7 7777      |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+== backup: Pack it, on a fast machine
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette             Back up a disk |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| Found: 1541 disk, 35 tracks            |
+  | ffffff 1111 11111 11 111111            |
+ 6| Leave out unused blocks?  Y/N   Yes    |
+  | fffff fff ffffff fffffff  fff   111    |
+ 8| A self-restoring tape?    Y/N   Yes    |
+  | f ffffffffffffff fffff    fff   111    |
+10| The tape's speed                Normal |
+  | fff ffffff fffff                111111 |
+11| 1 Safe  2 Normal  3 Fast  4 Turbo      |
+  | f ffff  f ffffff  f ffff  f fffff      |
+13| 683 blocks: at most 6 min of tape      |
+  | 111 1111111 11 1111 1 111 11 1111      |
+15| Pack it? (RETURN: yes)    Y/N          |
+  | ffff fff ffffffff ffff    fff          |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
 == backup: every question
 border 0, background 0, letters 16, picture 1
  0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
@@ -68,11 +170,13 @@ border 0, background 0, letters 16, picture 1
   | f ffff  f ffffff  f ffff  f fffff      |
 13| 683 blocks: at most 6 min of tape      |
   | 111 1111111 11 1111 1 111 11 1111      |
-15| Minutes a side (0: no end)      45     |
+15| Pack it? (RETURN: yes)    Y/N   Yes    |
+  | ffff fff ffffffff ffff    fff   111    |
+17| Minutes a side (0: no end)      45     |
   | fffffff f ffff fff ff ffff      11     |
-17| Name on tape (RETURN: the disk's)      |
+19| Name on tape (RETURN: the disk's)      |
   | ffff ff ffff ffffffff fff fffffff      |
-18| ?                                      |
+20| ?                                      |
   | f                                      |
 22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
   | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
@@ -232,6 +336,38 @@ border 0, background 0, letters 16, picture 1
   | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
 23| Press a key for the menu               |
   | fffff f fff fff fff ffff               |
+== backup: it is not packed
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette                 Backing up |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| Name     test disk                     |
+  | cccc     1111 1111                     |
+ 5| Disk     1541 disk, 35 tracks          |
+  | cccc     1111 11111 11 111111          |
+ 6| Tape     Turbo                         |
+  | cccc     11111                         |
+ 7| Used     0 min 0 s                     |
+  | cccc     1 111 1 1                     |
+ 8| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+10| Read                                   |
+  | cccc     jjjjjjjjrrrrrrrrrrrrrrrrrrrr  |
+12| On tape                                |
+  | cc cccc  rrrrrrrrrrrrrrrrrrrrrrrrrrrr  |
+14| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+16| Making part 1, block 200 of 683        |
+  | ffffff ffff ff fffff fff ff fff        |
+19| Leave the tape's keys down to the end. |
+  | 77777 777 777777 7777 7777 77 777 7777 |
+20| The picture goes off while it works.   |
+  | ccc ccccccc cccc ccc ccccc cc cccccc   |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
 == backup: m_stopd
 border 0, background 0, letters 16, picture 1
  0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
@@ -554,7 +690,7 @@ border 0, background 0, letters 16, picture 1
   |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
  4|       ⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢       |
   |       cccccccccccccccccccccccccc       |
- 5|         Vaultasette 1.1      A         |
+ 5|         Vaultasette 1.2      A         |
   |       shhhhhhhhhhhhhhhhhhhhhhhhs       |
  6|         Disk to tape backup            |
   |       suuuuuuuuuuuuuuuuuuuuuuuus       |
@@ -592,7 +728,7 @@ border 0, background 0, letters 16, picture 1
   |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
  4|       ⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢       |
   |       cccccccccccccccccccccccccc       |
- 5|         Vaultasette 1.1      A         |
+ 5|         Vaultasette 1.2      A         |
   |       shhhhhhhhhhhhhhhhhhhhhhhhs       |
  6|         Disk to tape backup            |
   |       suuuuuuuuuuuuuuuuuuuuuuuus       |
@@ -630,7 +766,7 @@ border 0, background 0, letters 16, picture 1
   |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
  4|       ⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢       |
   |       cccccccccccccccccccccccccc       |
- 5|         Vaultasette 1.1      A         |
+ 5|         Vaultasette 1.2      A         |
   |       shhhhhhhhhhhhhhhhhhhhhhhhs       |
  6|         Disk to tape backup            |
   |       suuuuuuuuuuuuuuuuuuuuuuuus       |
@@ -668,7 +804,7 @@ border 0, background 0, letters 16, picture 1
   |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
  4|       ⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢       |
   |       cccccccccccccccccccccccccc       |
- 5|         Vaultasette 1.1      A         |
+ 5|         Vaultasette 1.2      A         |
   |       shhhhhhhhhhhhhhhhhhhhhhhhs       |
  6|         Disk to tape backup            |
   |       suuuuuuuuuuuuuuuuuuuuuuuus       |

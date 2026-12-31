@@ -248,7 +248,7 @@ def run(a):
         other = os.path.join(d, 'other.tap')
         tape.tap_write(other, tape.tape(disk(fill=.05, seed=8), 'turbo', None, tape.pack6502)[0], 'ntsc' in o)
     b = Back(d, src, 1581 if 'image' in o else (1541, 1571, 1581, 2000)[kind], 'true' in o, 'ntsc' in o, o.get('machine', 'x64sc'), o.get('reu', 512), extra=kern(o), play=other)
-    b.simpack = 'sim' in o
+    b.simpack = 'sim' in o and 'plain' not in o
     nm_ = nm if 'image' in o else ''
     out = []
     try:
@@ -294,6 +294,7 @@ def run(a):
                 b.key('Y' if 'leave' in o else 'N')
             b.key('Y' if 'self' in o else 'N')
             b.key(str(o.get('speed', 2)))
+            b.key({0: 'Y', 1: 'N', 2: '\r'}[o.get('plain', 0)])         # (2: RETURN, which is no on a machine as slow as these)
             b.line(str(o.get('side', 0)))
             b.line(o.get('name', ''))
             b.space()
@@ -304,7 +305,7 @@ def run(a):
             assert n == (32, 9 if o.get('reu', 512) > 512 else 8), 'places a match, the REU\'s end: %s' % (n,)
             if 'keys' in o:
                 b.presses()
-            end = b.until('back2', 'gomenu')
+            end = b.until(*['back2', 'gomenu'] + ['pack'] * ('plain' in o))     # (one that is not to be packed: never there)
         out.append(text(b.v))
     finally:
         b.close()
@@ -350,15 +351,16 @@ def run(a):
             end = 'missing sectors not counted'
     if bl and dh and not {'split', 'machine'} & set(o):     # (block for block as the model makes it, but for its number on tape)
         prg, s = dtbuild.program()
-        pk = lambda p: packed(prg, s, p, n9, 32)[1:]
+        pk = lambda p: (None, 0) if 'plain' in o else packed(prg, s, p, n9, 32)[1:]
         sp = [*tape.SPEEDS][o.get('speed', 2) - 1]
         mp, _ = tape.tape(got, sp, dtbuild.boot(sp) if 'self' in o else None, pk, unused=gone)
         A, B = plan(ps, bl), plan(mp, tape.untape(mp, tape.unpack)[2])
         off_ = [(x, y) for x, y in zip(A, B) if x[:5] != y[:5] or not -.02 < x[5] - y[5] < .3]
         # (the first chunk of all may go out in two runs: with 2 seconds of pilot at the first block that would begin past
-        # $58000, writer.asm eblk; nowhere else)
-        far = [(x, y) for x, y, (_, _, at) in zip(A, B, bl) if at - round(x[5] * 985248 / x[4]) >= 0x48000 - 300]
-        if far and off_ == far[:1] and off_[0][0][:5] == off_[0][1][:5] and 1.9 < off_[0][0][5] < 2.1 and 'self' in o:
+        # $58000, or $77000 if it is not packed: writer.asm eblk; nowhere else)
+        one = next((i for i, x in enumerate(A) if x[2] & tape.CHUNK), 0) + 1
+        far = [(x, y) for x, y, (_, _, at) in zip(A[:one], B, bl) if at - round(x[5] * 985248 / x[4]) >= (0x67000 if 'plain' in o else 0x48000) - 300]
+        if far and off_ == far[:1] and off_[0][0][:5] == off_[0][1][:5] and 1.9 < off_[0][0][5] < 2.1:
             off_ = []
         if len(A) != len(B) or off_:
             end = 'not the tape of the model'
@@ -547,6 +549,18 @@ JOBS = {                                # (sim: packed in the simulator, by the 
     'dense1m': ('a dense part, 1 MB', lambda: dense(), {'leave': 1, 'sim': 1, 'speed': 4, 'reu': 1024, 'part': (37889, 48000), 'then': 'f5'}),
     'dense16m': ('a dense part, 16 MB', lambda: dense(), {'leave': 1, 'sim': 1, 'self': 1, 'speed': 4, 'reu': 16384, 'part': (37889, 48000), 'then': 'load'}),
     'split': ('1541, 5 tracks', FEW(0, 35, 1, 2, 3, 4, 35), {'leave': 1, 'sim': 1, 'speed': 4, 'split': 1, 'then': 'f5'}),
+    'plain': ('1541, 6 tracks', FEW(0, 35, 1, 2, 3, 17, 25, 35), {'leave': 1, 'plain': 2, 'then': 'f7 f5'}),
+    'plainself': ('1541, 6 tracks', FEW(0, 35, 1, 2, 3, 17, 25, 35), {'leave': 1, 'plain': 1, 'self': 1, 'then': 'load f5'}),
+    'plainall': ('1541, all of it', lambda: disk(fill=.7, seed=4), {'plain': 1, 'self': 1, 'speed': 3, 'then': 'load'}),
+    'plainsafe': ('1541, nothing packs', lambda: disk(fill=1, seed=5), {'plain': 1, 'speed': 1, 'then': 'f5'}),
+    'plainnat': ('native, 25 tracks', lambda: natdisk(), {'leave': 1, 'plain': 1, 'speed': 4, 'then': 'f5'}),
+    'plainimage': ('a D64 as a file', lambda: disk(fill=.3, seed=5), {'image': 1, 'plain': 1, 'speed': 4}),
+    'plain16m': ('1541, 5 tracks, 16 MB', FEW(0, 35, 1, 2, 3, 4, 35), {'leave': 1, 'plain': 1, 'self': 1, 'speed': 4, 'reu': 16384, 'then': 'load'}),
+    'plain128': ('1541, 5 tracks, C128', FEW(0, 35, 1, 2, 3, 4, 35), {'leave': 1, 'plain': 2, 'speed': 4, 'machine': 'x128', 'then': 'f5'}),
+    'plainntsc': ('1571, 6 tracks', FEW(1, 70, 1, 35, 36, 54, 70), {'leave': 1, 'plain': 1, 'self': 1, 'ntsc': 1, 'speed': 4, 'then': 'load'}),
+    'plainones': ('1541, ones', lambda: ones(), {'plain': 1, 'speed': 4, 'then': 'f5'}),
+    'plain81': ('1581, 3 tracks', FEW(2, 80, 1, 40, 80), {'leave': 1, 'plain': 1, 'speed': 3, 'then': 'f5'}),
+    'plaintwice': ('1541, twice', FEW(0, 35, 1, 17, 25, 35), {'leave': 1, 'plain': 1, 'speed': 4, 'twice': 1, 'then': 'f5'}),
     'noreu': ('no REU', None, {}),
     'longname': ('a long name', None, {}),
 }
@@ -579,6 +593,15 @@ def dense():
     for i in range(683):
         if i not in left and not 357 <= i < 376:
             img[256 * i + 2:256 * i + 256] = bytes(r.choice(b'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/$%!?#&()[]:;.,<>=*@"\'-_ ' * 2 + bytes(range(76))) for _ in range(254))
+    return bytes(img)
+
+
+def ones():
+    """a disk of hardly anything but one bits, the longest there is on tape: 8 pulses a byte. (no two blocks the same)"""
+    img = bytearray(disk(fill=0))
+    for i in range(683):
+        if not 357 <= i < 376:                  # (not track 18)
+            img[256 * i:256 * i + 256] = i.to_bytes(2, 'big') + b'\xff' * 254
     return bytes(img)
 
 

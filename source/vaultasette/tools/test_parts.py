@@ -104,6 +104,7 @@ def back(d, src, n, o, f1=True):
             b.key('Y')
         b.key('Y' if 'self' in o else 'N')
         b.key('4')
+        b.key('Y')
         b.until('input')
         est = text(b.v)
         b.line('0', True)
