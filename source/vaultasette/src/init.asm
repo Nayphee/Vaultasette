@@ -22,7 +22,13 @@ init    sei
         sta xc
         lda #>over
         sta xc+1
-        ldx #ovpg+frpg          ; (and the fast reader, at $ac00 behind it)
+        ldx #ovpg+frpg          ; (and the fast reader, at $ad00 behind it)
+        jsr pagecp
+        lda #<sideov            ; what reads a side's end back
+        sta xc
+        lda #>sideov
+        sta xc+1
+        ldx #vfpg
         jsr pagecp
         jsr rstkey
         cli

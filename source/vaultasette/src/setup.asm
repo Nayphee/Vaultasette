@@ -947,3 +947,17 @@ format  lda dh_id
 @o      rts
 nzero   petsc "N0:BACKUP,"
 nid     byte 0,0,13,0
+
+; (the messages that only this needs; the others are in restore.asm)
+m_none  at 17,1,"No drive here can take this disk.",10
+        at 19,1,"Switch one on, then look again.",7
+        done
+m_part  at 17,1,"To partition     :{>38}"
+        at 18,1,"RETURN, or + and - for the others"
+        done
+m_nopar at 20,1,"No partition there that fits this disk",10
+        done
+m_wrong at 20,1,"Wrong kind of disk, or too small",10
+        done
+m_room  at 20,1,"Not enough room for the image file",10
+        done

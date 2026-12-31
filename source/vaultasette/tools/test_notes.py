@@ -74,8 +74,8 @@ def run(k):
             press(bytes([c]), at, 'on')
         press(b'\x13', 0, 'HOME')
         for i in range(1, n):
-            press(b'%d' % i, i, 'number %d' % i)
-        for c in b'0Z/:':                               # no keys of its
+            press(b'%d' % (i % 10), i, 'number %d' % i)
+        for c in b'Z/:':                               # no keys of its
             v.feed(bytes([c]))
             for _ in range(5):
                 v.run(timeout=30)

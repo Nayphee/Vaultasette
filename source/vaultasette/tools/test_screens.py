@@ -6,7 +6,7 @@ Copyright (c) 2026 Nathan Butcher, driven by Claude Opus 5.6. zlib licence: see 
 import os, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
 import dtbuild, tape
-import test_backup as TB, test_restore as T, test_drives as D
+import test_backup as TB, test_restore as T, test_drives as D, test_sides
 from test_model import disk
 from test_restore import text
 from vicerun import TestVice
@@ -82,11 +82,81 @@ def backup(d, got):
         b.line('0')
         b.line('')
         b.until('waitrec@l')
-        for m in ('m_stopd', 'm_turn'):
+        for m in ('m_stopd', 'm_full', 'm_again'):
             a = b.s[m]
             b.regs(PC=b.s['askat'], A=a & 255, Y=a >> 8, X=8)
             b.until('print@x')
             got(m, b.v)
+    finally:
+        b.close()
+
+
+def sides(d, got):
+    """a side's end: read back, good; not heard; a part that came wrong; what the next side begins with"""
+    src = os.path.join(d, 'src.d81')            # (two chunks: test_tape.py turned)
+    open(src, 'wb').write(disk(2, 80, 1, 33, only=(40,), bam=True))
+    b = TB.Back(d, src, 1581)
+    b.simpack = True
+    b.s = {**b.s, **{k: dtbuild.program.reader[k] for k in ('sres', 'send')}}
+    go = object.__new__(T.Run)
+    go.v, go.s = b.v, {**dtbuild.restorer()[1], **dtbuild.program.verify}
+    try:
+        b.key('\x85'); b.line(''); b.key('Y'); b.key('N'); b.key('4'); b.line('5'); b.line(''); b.space()
+        b.until('wrchunk')
+        b.until('rdchunk')
+        b.v.write(b.s['sideu'], (294).to_bytes(2, 'little'))    # (4 min 54 of 5 gone)
+        b.until('dogo')
+        b.deck(0)
+        b.monitor('detach 1')
+        f, blank = d + '/side.tap', d + '/blank.tap'
+        test_sides.write(f, test_sides.taps(b.tap), 400)
+        test_sides.write(blank, [], 400)
+        go.until('askset@l')
+        got('to be wound back', go.v)
+        b.monitor('attach "%s" 1' % f)
+        go.play(b.deck)
+        go.until('vexit')
+        got('its part is good', go.v)
+        b.deck(0)
+        b.until('waitrec@l')
+        got('the next side', b.v)
+        b.tap = d + '/two.tap'
+        TB.empty(b.tap)
+        b.monitor('detach 1')
+        b.monitor('attach "%s" 1' % b.tap)
+        b.space()
+        b.until('wrchunk')
+        b.until('sendck')
+        b.v.write(b.s['sideu'], (290).to_bytes(2, 'little'))    # (and this one, late as well)
+        b.until('dogo')
+        b.deck(0)
+        for turn in 'YN':
+            b.monitor('detach 1')
+            b.monitor('attach "%s" 1' % blank)
+            go.play(b.deck)
+            go.until('vyn@k')
+            b.deck(0)
+            if turn == 'Y':
+                got('nothing heard', go.v)
+            go.press(turn)
+            if turn == 'Y':
+                go.until('askset@l')
+                for m in ('v_far', 'v_more'):
+                    a = go.s[m]
+                    b.regs(PC=go.s['vtry'], A=a & 255, Y=a >> 8)
+                    go.until('askset@l')
+                    got(m, go.v)
+                b.regs(PC=go.s['verr'])
+                go.until('vyn@k')
+                got('a part that came wrong', go.v)
+                go.press('Y')
+                go.until('askset@l')
+        b.until('waitrec@l')
+        got('nothing on it', b.v)
+        b.v.write(b.s['send'], b'\0')           # (and not the disk's last part)
+        b.regs(PC=b.s['sres'], A=0)
+        b.until('waitrec@l')
+        got('not read back', b.v)
     finally:
         b.close()
 
@@ -187,7 +257,7 @@ def restore(d, got):
         r.close()
 
 
-CASES = {'backup': backup, 'other': other, 'restore': restore}
+CASES = {'backup': backup, 'sides': sides, 'other': other, 'restore': restore}
 
 
 def job(k):

@@ -9,6 +9,10 @@ import c64sim
 prg, S = dtbuild.program()
 
 
+class Turned(Exception):
+    pass
+
+
 class Done(Exception):
     pass
 
@@ -364,10 +368,11 @@ def room():
             f = lambda k, v, w=1: m.load(S[k], v.to_bytes(w, 'little'))
             m.load(S['desc'], bytes(32))
             m.load(S['map'], bytes(256))
-            for k, v, w in (('ds_at', 0xff00 - size, 2), ('slenz', size, 2), ('sbeg', 0, 3), ('stored', 128, 1), ('cnum', 3, 2), ('seq', seq, 2), ('last', 0, 1),
+            for k, v, w in (('ds_at', 0xff00 - size, 2), ('slenz', size, 2), ('sbeg', 0, 3), ('stored', 128, 1), ('cnum', 3, 2), ('seqb', seq - 48, 2), ('last', 0, 1),
                             ('selfx', 0, 1), ('spd', 1, 1), ('spb', 18, 1), ('spm', 0, 1), ('side', 90, 1), ('sideu', 5396 - left, 2), ('tid', 0x37, 1), ('newside', 0, 1)):
                 f(k, v, w)
             f('turbo', 0)
+            m.load(S['sktime'], b'\x60')
 
             def play(m):
                 e = by(m, 'eptr', 3) - 0x10000
@@ -376,10 +381,17 @@ def room():
                 m.load(S['sideu'], (by(m, 'sideu', 2) + by(m, 'units', 2) // 240 + 1).to_bytes(2, 'little'))      # (as play does)
                 if m.s.mem[0x100 + (m.s.sp + 1 & 255)] == 0xfe:     # (jumped to, as the last thing: back to us)
                     raise Done
-            quiet = lambda m: None
+
+            def turn(m):
+                raise Turned
             try:
-                m.call(S['wrchunk'], traps={S['play']: play, S['pgdeck']: quiet, S['pgwork']: quiet, S['askat']: quiet, S['waitrec']: quiet, 0xffe4: lambda m: setattr(m.s, 'a', 32)})
-                raise SystemExit('room: wrchunk did not end with play')
+                try:
+                    m.call(S['wrchunk'], traps={S['play']: play, S['turn']: turn})
+                    raise SystemExit('room: wrchunk did not end with play')
+                except Turned:                  # (as side.asm does, once the side's end has been read back)
+                    f('sideu', 0, 2)
+                    f('newside', 1)
+                    m.call(S['wrchunk'], traps={S['play']: play, S['turn']: turn})
             except Done:
                 pass
             # (codes to pulses: 18 a speed, in sets of six: pulses of 2, 3 and 4 halves and more)
@@ -392,7 +404,8 @@ def room():
             n += 1
             data = b''.join(d for _, fl, d in got if not fl & tape.SIDE)[32:]        # (after its descriptor)
             want = 1 if left == 3600 else 2
-            if [x[0] for x in got] != list(range(seq, seq + len(got))) or data != p or not want <= len(plays) <= 2 * want - 1 or want == 2 and (sides[0] != 1 or not got[0][1] & tape.SIDE):
+            nums = [seq] * (want == 2) + list(range(seq, seq + len(got) - (want == 2)))      # (the side's end has the chunk's own number)
+            if [x[0] for x in got] != nums or data != p or not want <= len(plays) <= 2 * want - 1 or want == 2 and (sides[0] != 1 or not got[0][1] & tape.SIDE):
                 bad += 1
                 print('room: %d bytes, %.0f%% ones, %d s left: blocks %s in %s turns' % (size, 100 * ones, left, [x[0] for x in got], sides))
     return n, bad

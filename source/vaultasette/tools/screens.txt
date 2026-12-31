@@ -8,7 +8,7 @@ border 0, background 0, letters 16, picture 1
   |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
  4|       ⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢       |
   |       cccccccccccccccccccccccccc       |
- 5|         Vaultasette 1.0      A         |
+ 5|         Vaultasette 1.1      A         |
   |       shhhhhhhhhhhhhhhhhhhhhhhhs       |
  6|         Disk to tape backup            |
   |       suuuuuuuuuuuuuuuuuuuuuuuus       |
@@ -248,8 +248,6 @@ border 0, background 0, letters 16, picture 1
   | rrrrrr  rrrrrr  hhhhhh  hhhhhh  hhhhhh |
  8| The tape stopped.                      |
   | aaa aaaa aaaaaaaa                      |
- 9| This part will be written again.       |
-  | aaaa aaaa aaaa aa aaaaaaa aaaaaa       |
 11| Wind the tape to where it is to start, |
   | 7777 777 7777 77 77777 77 77 77 777777 |
 12| then press STOP on it, and SPACE here. |
@@ -258,7 +256,7 @@ border 0, background 0, letters 16, picture 1
   | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
 23| RUN/STOP: back to the menu             |
   | ccccccccc cccc cc ccc cccc             |
-== backup: m_turn
+== backup: m_full
 border 0, background 0, letters 16, picture 1
  0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
   |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
@@ -272,10 +270,272 @@ border 0, background 0, letters 16, picture 1
   | rrrrrr  rrrrrr  hhhhhh  hhhhhh  hhhhhh |
  6| ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢ |
   | rrrrrr  rrrrrr  hhhhhh  hhhhhh  hhhhhh |
- 8| End of this side. Press STOP on tape,  |
-  | fff ff ffff fffff fffff ffff ff fffff  |
- 9| and turn it over. written again.       |
-  | fff ffff ff fffff aaaaaaa aaaaaa       |
+ 8| Has it run to its end?   Y/N           |
+  | fff ff fff ff fff ffff   fff           |
+11| Wind the tape to where it is to start, |
+  | 7777 777 7777 77 77777 77 77 77 777777 |
+12| then press STOP on it, and SPACE here. |
+  | 7777 77777 7777 77 777 777 77777 77777 |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+23| RUN/STOP: back to the menu             |
+  | ccccccccc cccc cc ccc cccc             |
+== backup: m_again
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette               Set the tape |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢ |
+  | bbbbbb  bbbbbb  111111  111111  111111 |
+ 5|  REC     PLAY    REW     FFWD    STOP  |
+  | rrrrrr  rrrrrr  hhhhhh  hhhhhh  hhhhhh |
+ 6| ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢ |
+  | rrrrrr  rrrrrr  hhhhhh  hhhhhh  hhhhhh |
+ 8| Then this part is written again.       |
+  | ffff ffff ffff ff fffffff ffffff       |
+11| Wind the tape to where it is to start, |
+  | 7777 777 7777 77 77777 77 77 77 777777 |
+12| then press STOP on it, and SPACE here. |
+  | 7777 77777 7777 77 777 777 77777 77777 |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+23| RUN/STOP: back to the menu             |
+  | ccccccccc cccc cc ccc cccc             |
+== sides: to be wound back
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette                  Read back |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| What has come through on this side?    |
+  | 1111 111 1111 1111111 11 1111 11111    |
+ 5| Its last parts are read back:          |
+  | fff ffff fffff fff ffff fffff          |
+ 6| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+ 8| Parts     1 to   1                     |
+  | ccccc     1 11   1                     |
+10| Good to                                |
+  | cccc cc                                |
+17| Wind back 6 minutes, or more.          |
+  | 7777 7777 7 77777777 77 77777          |
+18| The motor is free. Stop the tape       |
+  | 777 77777 77 77777 7777 777 7777       |
+19| there, then press SPACE.               |
+  | 777777 7777 77777 777777               |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+23| RUN/STOP: go on without this           |
+  | ccccccccc cc cc ccccccc cccc           |
+== sides: its part is good
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette                  Read back |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| What has come through on this side?    |
+  | 1111 111 1111 1111111 11 1111 11111    |
+ 5| Its last parts are read back:          |
+  | fff ffff fffff fff ffff fffff          |
+ 6| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+ 8| Parts     1 to   1                     |
+  | ccccc     1 11   1                     |
+10| Good to   1                            |
+  | cccc cc   1                            |
+17| Checking                               |
+  | 77777777                               |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+== sides: the next side
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette               Set the tape |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢ |
+  | bbbbbb  bbbbbb  111111  111111  111111 |
+ 5|  REC     PLAY    REW     FFWD    STOP  |
+  | rrrrrr  rrrrrr  hhhhhh  hhhhhh  hhhhhh |
+ 6| ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢ |
+  | rrrrrr  rrrrrr  hhhhhh  hhhhhh  hhhhhh |
+ 8| Side 1: part 1 is good.                |
+  | ffff ff ffff f ff fffff                |
+ 9| Part 2 goes on the next side or tape.  |
+  | ffff f ffff ff fff ffff ffff ff fffff  |
+11| Wind the tape to where it is to start, |
+  | 7777 777 7777 77 77777 77 77 77 777777 |
+12| then press STOP on it, and SPACE here. |
+  | 7777 77777 7777 77 777 777 77777 77777 |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+23| RUN/STOP: back to the menu             |
+  | ccccccccc cccc cc ccc cccc             |
+== sides: nothing heard
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette                  Read back |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| What has come through on this side?    |
+  | 1111 111 1111 1111111 11 1111 11111    |
+ 5| Its last parts are read back:          |
+  | fff ffff fffff fff ffff fffff          |
+ 6| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+ 8| Parts     2 to   2                     |
+  | ccccc     1 11   1                     |
+10| Good to                                |
+  | cccc cc                                |
+17| Part   2 and the rest: not heard.      |
+  | 7777   7 777 777 77777 777 777777      |
+18| Wind back, and read it once more?      |
+  | 7777 77777 777 7777 77 7777 77777      |
+19| N: it goes on the next tape as well.   |
+  | 77 77 7777 77 777 7777 7777 77 77777   |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+23| Y/N                                    |
+  | fff                                    |
+== sides: v_far
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette                  Read back |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| What has come through on this side?    |
+  | 1111 111 1111 1111111 11 1111 11111    |
+ 5| Its last parts are read back:          |
+  | fff ffff fffff fff ffff fffff          |
+ 6| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+ 8| Parts     2 to   2                     |
+  | ccccc     1 11   1                     |
+10| Good to                                |
+  | cccc cc                                |
+17| Not heard. Wind back twice as far.     |
+  | 777 777777 7777 7777 77777 77 7777     |
+18| The motor is free. Stop the tape       |
+  | 777 77777 77 77777 7777 777 7777       |
+19| there, then press SPACE.               |
+  | 777777 7777 77777 777777               |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+23| RUN/STOP: go on without this           |
+  | ccccccccc cc cc ccccccc cccc           |
+== sides: v_more
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette                  Read back |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| What has come through on this side?    |
+  | 1111 111 1111 1111111 11 1111 11111    |
+ 5| Its last parts are read back:          |
+  | fff ffff fffff fff ffff fffff          |
+ 6| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+ 8| Parts     2 to   2                     |
+  | ccccc     1 11   1                     |
+10| Good to                                |
+  | cccc cc                                |
+17| Wind back some more.                   |
+  | 7777 7777 7777 77777                   |
+18| The motor is free. Stop the tape       |
+  | 777 77777 77 77777 7777 777 7777       |
+19| there, then press SPACE.               |
+  | 777777 7777 77777 777777               |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+23| RUN/STOP: go on without this           |
+  | ccccccccc cc cc ccccccc cccc           |
+== sides: a part that came wrong
+border 2, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette                  Read back |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| What has come through on this side?    |
+  | 1111 111 1111 1111111 11 1111 11111    |
+ 5| Its last parts are read back:          |
+  | fff ffff fffff fff ffff fffff          |
+ 6| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+ 8| Parts     2 to   2                     |
+  | ccccc     1 11   1                     |
+10| Good to                                |
+  | cccc cc                                |
+17| Part   2 did not come back right.      |
+  | 7777   7 777 777 7777 7777 777777      |
+18| Wind back, and read it once more?      |
+  | 7777 77777 777 7777 77 7777 77777      |
+19| N: it goes on the next tape as well.   |
+  | 77 77 7777 77 777 7777 7777 77 77777   |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+23| Y/N                                    |
+  | fff                                    |
+== sides: nothing on it
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette               Set the tape |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢ |
+  | bbbbbb  bbbbbb  111111  111111  111111 |
+ 5|  REC     PLAY    REW     FFWD    STOP  |
+  | rrrrrr  rrrrrr  hhhhhh  hhhhhh  hhhhhh |
+ 6| ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢ |
+  | rrrrrr  rrrrrr  hhhhhh  hhhhhh  hhhhhh |
+ 8| Side 2: no whole part is on it.        |
+  | ffff ff ff fffff ffff ff ff fff        |
+ 9| Part 2 goes on the next side or tape.  |
+  | ffff f ffff ff fff ffff ffff ff fffff  |
+11| Wind the tape to where it is to start, |
+  | 7777 777 7777 77 77777 77 77 77 777777 |
+12| then press STOP on it, and SPACE here. |
+  | 7777 77777 7777 77 777 777 77777 77777 |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+23| RUN/STOP: back to the menu             |
+  | ccccccccc cccc cc ccc cccc             |
+== sides: not read back
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette               Set the tape |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢ |
+  | bbbbbb  bbbbbb  111111  111111  111111 |
+ 5|  REC     PLAY    REW     FFWD    STOP  |
+  | rrrrrr  rrrrrr  hhhhhh  hhhhhh  hhhhhh |
+ 6| ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢ |
+  | rrrrrr  rrrrrr  hhhhhh  hhhhhh  hhhhhh |
+ 8| Side 3 was not read back.              |
+  | ffff f fff fff ffff fffff              |
+ 9| Part 3 goes on the next side or tape.  |
+  | ffff f ffff ff fff ffff ffff ff fffff  |
 11| Wind the tape to where it is to start, |
   | 7777 777 7777 77 77777 77 77 77 777777 |
 12| then press STOP on it, and SPACE here. |
@@ -294,7 +554,7 @@ border 0, background 0, letters 16, picture 1
   |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
  4|       ⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢       |
   |       cccccccccccccccccccccccccc       |
- 5|         Vaultasette 1.0      A         |
+ 5|         Vaultasette 1.1      A         |
   |       shhhhhhhhhhhhhhhhhhhhhhhhs       |
  6|         Disk to tape backup            |
   |       suuuuuuuuuuuuuuuuuuuuuuuus       |
@@ -332,7 +592,7 @@ border 0, background 0, letters 16, picture 1
   |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
  4|       ⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢       |
   |       cccccccccccccccccccccccccc       |
- 5|         Vaultasette 1.0      A         |
+ 5|         Vaultasette 1.1      A         |
   |       shhhhhhhhhhhhhhhhhhhhhhhhs       |
  6|         Disk to tape backup            |
   |       suuuuuuuuuuuuuuuuuuuuuuuus       |
@@ -370,7 +630,7 @@ border 0, background 0, letters 16, picture 1
   |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
  4|       ⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢       |
   |       cccccccccccccccccccccccccc       |
- 5|         Vaultasette 1.0      A         |
+ 5|         Vaultasette 1.1      A         |
   |       shhhhhhhhhhhhhhhhhhhhhhhhs       |
  6|         Disk to tape backup            |
   |       suuuuuuuuuuuuuuuuuuuuuuuus       |
@@ -408,7 +668,7 @@ border 0, background 0, letters 16, picture 1
   |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
  4|       ⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢       |
   |       cccccccccccccccccccccccccc       |
- 5|         Vaultasette 1.0      A         |
+ 5|         Vaultasette 1.1      A         |
   |       shhhhhhhhhhhhhhhhhhhhhhhhs       |
  6|         Disk to tape backup            |
   |       suuuuuuuuuuuuuuuuuuuuuuuus       |

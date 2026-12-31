@@ -37,6 +37,7 @@ up to 14 emulators at a time, without a window if VICE was built so.
 | `test_backup.py` | backups, read back from the tape by a second decoder, checked and restored by the C64 |
 | `test_restore.py`, `test_drives.py`, `test_parts.py` | restoring: kinds of disk, drives, partitions (`test_drives.py --long`: a whole 1581 image as well) |
 | `test_read.py`, `test_fast.py` | the programs that read and write in the drive. Run them on the VICE that `latchvice.py` builds too: its drives hold a byte until it is read, as real ones do |
+| `test_sides.py` | backups of several sides, each a tape of its own: cut short, run out, with a hole; read back, and restored from them |
 | `test_tape.py` | tapes with faults, the wrong speed and noise; the end of a side; a deck's switch that sticks or flickers, SPACE held down |
 | `test_paths.py` | wrong answers, no disk, a drive switched off, RUN/STOP, RESTORE |
 | `test_screens.py` | every page of both programs, each letter's place and colour, against `tools/screens.txt` |
@@ -49,5 +50,8 @@ With `DT_KERNAL` set to a JiffyDOS KERNAL image (none is in here)
 `test_backup.py`, `test_fast.py`, `test_drives.py` and `test_tape.py` have
 some cases more, and `test_read.py` runs all of its own on it. Without it
 they are left out, and nothing says so.
+
+With `DT_FORM=1` the tapes that `test_restore.py` and `test_tape.py` make
+have release 1.0's block numbers.
 
 `pictures.py` draws `screens/` anew. It needs Pillow.

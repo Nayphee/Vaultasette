@@ -12,23 +12,15 @@
 ;         where it does not fit the side any more the tape is turned over
 ;         first
 ; ------------------------------------------------------------
-wrchunk lda seq
-        sta seq0
-        lda seq+1
-        sta seq0+1
-        jsr fast
+wrchunk jsr fast
         jsr mkchunk
         jsr slow
         jsr secsof              ; its seconds
         lda side
-        bne @bx0
-        jmp @go
-@bx0
+        beq @go
         lda sideu
         ora sideu+1
-        bne @bx1                 ; (a side of its own)
-        jmp @go
-@bx1
+        beq @go                 ; (a side of its own)
         lda sideu
         clc
         adc psec
@@ -39,7 +31,6 @@ wrchunk lda seq
         lda side                ; minutes * 60, less the block that ends a side
         sta t2
         lda #0
-        sta t3
         ldy #60
         sta p0
         sta p0+1
@@ -63,50 +54,14 @@ wrchunk lda seq
         lda p0+1
         sbc t1
         bcs @go
-        lda seq0                ; no: "side's end", turn over, and once more
-        sta seq
-        lda seq0+1
-        sta seq+1
-        jsr ebeg
+        jsr chseq               ; no: "side's end". then it is read back, and the
+        jsr ebeg                ; next one goes on with what did not come through
         jsr gaplead
         jsr sideblk
         jsr eend
         jsr play
-        jsr pgdeck
-        ldx #8
-        lda #<m_turn
-        ldy #>m_turn
-        jsr askat
-@up     jsr $ffe4               ; (its switch may stick: SPACE)
-        cmp #$20
-        beq @up1
-        cmp #3
-        bne @up2
-        jmp nowrite
-@up2
-        lda $01
-        and #$10
-        beq @up
-@up1    lda sidet
-        clc
-        adc sideu
-        sta sidet
-        lda sidet+1
-        adc sideu+1
-        sta sidet+1
-        lda #0
-        sta sideu
-        sta sideu+1
-        jsr pgdeck
-        jsr waitrec
-        jsr pgwork
-        lda #1
-        sta newside
-        jsr fast
-        jsr mkchunk
-        jsr slow
-        jsr secsof
-@go     jmp play
+        jmp turn
+@go     jsr sktime
 
 ; play: what is in the REU, out; again if the tape is stopped on the way
 play    ldx #r_note+1
@@ -133,9 +88,23 @@ play    ldx #r_note+1
         bcs @s
         jmp used
 @s      jsr pgdeck
+        ldx #r_key              ; (RUN/STOP is no answer)
+        jsr wipe
         ldx #8
         lda #<m_stopd
         ldy #>m_stopd
+        jsr askat
+        ldx #9
+        lda #<m_full
+        ldy #>m_full
+        jsr askat
+        jsr yesno
+        beq @no
+        jmp turn
+@no     jsr pgdeck
+        ldx #8
+        lda #<m_again
+        ldy #>m_again
         jsr askat
         jsr waitrec
         jsr pgwork
@@ -163,6 +132,24 @@ secsof  lda units
         bcs @l
         rts
 
+; chseq: seq: the number of the chunk's first block (abi.asm's dh_mag)
+chseq   lda cnum+1
+        sta seq+1
+        lda cnum
+        ldx #4
+@l      asl a
+        rol seq+1
+        dex
+        bne @l
+        clc
+        adc seqb
+        sta seq
+        lda seq+1
+        adc seqb+1
+        sta seq+1
+        rts
+seqb    word 0                  ; chunk 0's
+
 ; ------------------------------------------------------------
 ; mkchunk the pulses of the chunk
 ; ------------------------------------------------------------
@@ -173,15 +160,19 @@ mkchunk jsr ebeg
         lda cnum
         ora cnum+1
         beq @first
+        jsr chseq
         jmp @desc
-@first  lda selfx
+@first  sta seq                 ; (0: all that comes before it)
+        sta seq+1
+        sta newside             ; (it has a long pilot of its own)
+        lda selfx
         bne @self
         lda #f_disk+f_stop      ; a data tape: ten seconds of pilot, the disk's
         sta bf                  ; block
         jsr biglead
         jsr atspd
         jsr dhblk
-        jmp @desc
+        jmp @base
 @self   jsr unblob
         jsr romfile
         jsr s1blk
@@ -239,6 +230,10 @@ mkchunk jsr ebeg
         jsr dhblk
         lda #1                  ; the stream's first block while the screen is on
         sta nshow+1
+@base   lda seq
+        sta seqb
+        lda seq+1
+        sta seqb+1
 
 @desc   lda #<desc              ; the descriptor
         sta sa
@@ -979,7 +974,6 @@ wdone   lda #$36
         cli
         rts
 
-seq0    word 0
 psec    word 0
 units   word 0
 eptr    byte 0,0,0

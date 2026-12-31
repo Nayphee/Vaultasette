@@ -1,6 +1,6 @@
 ; ------------------------------------------------------------
 ; the fast reader: a 1541's, 1570's or 1571's disk a track at a time, by code
-; of our own in the drive (dread.asm). it lies at $ac00, which the packer
+; of our own in the drive (dread.asm). it lies at $ad00, which the packer
 ; leaves alone, and keeps the track at $8000, where the packer's tables come
 ; later: each chunk begins with none (frnew)
 ;   a sector comes as it lies on the disk, and is decoded as its bits come in.
@@ -28,13 +28,20 @@ frwant  = $bbc0         ; (64) dread.asm's want
 frlo    = $bc00         ; nibbles by the last five bits read (as they come: a
 frhi    = $bd00         ; bit of 0 leaves DATA high)
 
-        *=$ac00
+        *=$ad00
 ; frsec: the walk's sector to secbuf.  c set: not this way
 frsec   jmp frsec1
 ; frnew: nothing here, nothing in the drive (a chunk's start)
 frnew   jmp frnew1
 frkrn   byte 0          ; not 0: the drive has our code. (its buffers are used
                         ; for what the KERNAL reads: 0 again then)
+; and side.asm's, which lies behind
+skeep   jmp skeep1
+sktime  jmp sktime1
+sendck  jmp sendck1
+turn    jmp turn1
+sfirst  word 0          ; the side's first chunk
+sidn    byte 0          ; sides that are full
 
 frsec1  lda froff
         ora pcur

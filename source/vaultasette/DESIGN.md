@@ -102,6 +102,15 @@ only counts as missed if its number is at most 1,023 past the one wanted.
   2 seconds (the motor stops there while the disk is written).
 - A side's end: a block of 256 bytes to $3100 with the side flag, then a
   pilot to stop in. The chunk that did not fit starts the next side.
+- Numbers (format 2, from release 1.1): a chunk's first block is the disk's
+  own block + 1 + 16 x the chunk, whatever was written before it and on
+  whatever tape; it has 15 at most. A side's end has the number of the chunk
+  that comes next. So a chunk can be written again on the next side and be
+  known for what it is. In format 1 the numbers ran straight on, the side's
+  end took one too, and a side whose last chunks were lost could not be
+  followed by another. The disk's block says which it is. The restorer
+  reads both; 1.0's stops with an error at the second chunk of a format 2
+  tape.
 
 ## As dense as it can be, and as safe
 
@@ -178,8 +187,54 @@ the restore could not get past them. (`test_sim.py room`: with 77 to 79% of
 1 bits, which only a 512 KB REU leaves unpacked.) The first chunk of all, or
 of a side, may still go in two parts: a side is longer than that.
 
-STOP on the deck is seen within a pulse. The whole chunk is written again
-after RECORD and PLAY; the loader skips the cut one.
+STOP on the deck is seen within a pulse. The program asks if the side has
+run to its end. If not, the whole chunk is written again after RECORD and
+PLAY, and the loader skips the cut one. If it has, the side's end is read
+back.
+
+## The end of a side
+
+The C64 has no way to know that a tape has run out: the deck's keys stay
+down, the motor line says nothing, and it can't read while it records. It
+counts seconds against the minutes a side that were typed in, and cassettes
+are longer or shorter than they say. A chunk written over the leader is
+lost, and until 1.1 only a check of the finished backup showed it.
+
+So `side.asm` has the end of each side read back before the next tape goes
+in, and the next side begins with the first chunk that did not come through.
+
+- `skeep` keeps 8 bytes a chunk in the REU's bank 0 from $f000 on: where the
+  walk over the disk was, how many blocks could not be read, and the side's
+  seconds as it went to tape. From those the program can go back to any
+  chunk: a disk's blocks are read again, a file is opened again and skipped.
+- `turn` takes chunks from the last one back until they come to 240 seconds
+  (60 chunks at most, none before the side's first), and says how many
+  minutes to wind.
+- The restorer does the reading, as it will have to some day. It takes the
+  program's place as for F7, with `vfy.asm` (1 KB, kept in the RAM under the
+  I/O) in place of its start. Each chunk has to have its number and the
+  stream's crc right. Nothing is unpacked: what was packed was right when it
+  was written, and the crc says it is the same.
+- It stops at the first chunk that is not there. Silence is the end: about
+  40 seconds without a block after it was wound back, about 25 between two
+  chunks. If nothing came at all it takes twice as many chunks, as often as
+  it needs to, back to the side's first.
+- An error in the middle is read again if the user says so. If not, that
+  chunk and all after it go on the next side.
+- Then memory comes back from the REU (bank 1: what lay there is only
+  pulses, made again from the stream). If nothing was lost, what is packed
+  already goes out; else the walk goes back.
+- After the disk's last chunk the same is done if the side is within 300
+  seconds of its end, or longer than 1,500 where no minutes were given.
+
+The restorer, for its part, takes silence for the end of a side. `quiet`
+counts the raster going round with no new header: 100 seconds before the
+first block of a side (a leader, and a tape not wound quite back), 30 after
+one. Then it asks for the next side, where it used to wait for ever.
+
+`test_sides.py` records each side on a tape of its own, cuts them where they
+might run out, plays them back to the program and restores the disk from
+what is left.
 
 ## CMD drives
 
@@ -270,7 +325,7 @@ side.
 ## Back to the menu
 
 F5 and F7 put the restorer in this program's place. With an REU, memory
-from $0002 to $ceff goes to its bank 0 first, and 192 bytes at $2900 bring
+from $0002 to $ceff goes to its bank 1 first, and 192 bytes at $2900 bring
 it back when the restorer is done.
 
 ## The deck's keys
@@ -350,8 +405,8 @@ at 1, and the C64 waits 350 before it takes DATA for an answer.
 
 A stock 1541 hands over a block through the KERNAL in two thirds of a
 second. `dread.asm` is 384 bytes that run as a job in the drive, as the
-fast writer's do; `fread.asm` is the C64's side. It lies at $ac00, which
-the packer leaves alone, and keeps a track at $8000, where the packer's
+fast writer's do; `fread.asm` is the C64's side. It lies at $ad00, with
+`side.asm` behind it, which the packer leaves alone, and keeps a track at $8000, where the packer's
 tables come later, so each chunk begins with none.
 
 - The C64 sends 64 bytes that say which sectors of the track it wants:
@@ -417,7 +472,7 @@ such wait, and in every tick of the packer.
 
 ## What the tests cover
 
-VICE 3.10, and 3.11 for release 1.0. Each case of a backup compares the
+VICE 3.10, and 3.11 from release 1.0 on. Each case of a backup compares the
 recorded tape with the PC model's block for block: number, address, flags,
 length, speed and pilot, and every byte of the disk's block. 160 small
 faults were planted one at a time (a branch turned round, a constant plus

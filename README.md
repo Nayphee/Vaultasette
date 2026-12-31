@@ -1,4 +1,4 @@
-# Vaultasette 1.0
+# Vaultasette 1.1
 
 Backs up a disk to cassette on a C64. It reads a drive, a CMD partition or
 a disk image file, packs it with greygoo at speed 0 and writes a turbo
@@ -9,7 +9,7 @@ and it asks for a disk to write to while the tape goes on loading.
 
 | | |
 |---|---|
-| `vaultasette.d64` | a disk with the program (`VAULTASETTE`) and ten pages of notes on how to use it (`NOTES`) |
+| `vaultasette.d64` | a disk with the program (`VAULTASETTE`) and eleven pages of notes on how to use it (`NOTES`) |
 | `vaultasette.prg`, `notes.prg` | the same two as files |
 | `screens/` | pictures of their pages |
 | `source/` | the source, how to build and test it, and how it works |
@@ -79,8 +79,9 @@ file as the .d64.
    speed.
 4. **The speed.** After it the program shows the blocks to save and the
    most tape they can take.
-5. **Minutes a side.** 45 for a C90. It stops before the side ends and
-   asks for the next one, on as many cassettes as it takes. 0: no limit.
+5. **Minutes a side.** 45 for a C90. It stops before the side ends, has
+   you [read its end back](#more-than-one-side), and asks for the next
+   one, on as many cassettes as it takes. 0: no limit.
 6. **Set the tape.** The screen shows the deck's keys, and lights the ones
    to press. The motor runs while any of them is down, so wind to where the
    backup is to start. STOP, then SPACE on the C64.
@@ -104,6 +105,41 @@ RUN/STOP leaves them before the tape starts. Without one the C64 resets.
 
 The noise is the spread (one sigma) of a random error on every pulse edge.
 Start with Normal, and use Turbo only on a deck and tape you have checked.
+
+### More than one side
+
+What is written last on a side can lie on the tape's leader or past its
+end, and nothing tells the C64 so while it records. So before the next side
+goes in, the program reads the end of this one back:
+
+1. It says how far to wind back: 6 minutes or so. SPACE, then PLAY.
+2. It reads the side's last parts and checks each one. A part is up to 200
+   blocks of the disk, and is good only if all of it is there.
+3. It says which parts are good, and which one the next side begins with:
+   the first that did not come back. That one and those after it are read
+   from the disk and written again. If all of them are good it just goes on.
+
+That plays 4 to 7 minutes of each side once more.
+
+So it doesn't matter if a cassette is shorter than it says. If one runs out
+while it is written, and you see it, press STOP on the deck and answer Y:
+the reading back starts there. If you see it much later, that is no loss
+either. If it hears nothing on the last 6 minutes it has you wind back
+twice as far, as often as it takes.
+
+- A part that did not come back right can be read once more, or left for
+  the next side.
+- RUN/STOP goes on without reading back. The next side then begins where
+  this one was thought to end, and F7 is the only check.
+- The end of the last side is read back too if it lies in the last 5
+  minutes of the side, or past 25 minutes when you gave no length.
+- Leave the disk in the drive to the end: parts may be read again.
+
+To restore or check, put the sides in one after another as it asks. At the
+end of a side that ran out it hears nothing more, and asks for the next one
+after half a minute (100 seconds where a side has only begun). If it stops
+with a tape error there, put in the next side as well: it goes on with the
+part it wants.
 
 ### How much fits
 
@@ -196,7 +232,11 @@ that turns the program down, is written through the KERNAL.
 A self-restoring tape resets the C64 at the end.
 
 After a tape error: rewind a little, STOP, SPACE, then PLAY. It takes up
-again at the block it wants.
+again at the part it wants. If the side has ended there, put in the next.
+
+**Tapes and versions.** 1.1 restores and checks the tapes 1.0 made. A data
+tape made by 1.1 needs 1.1: 1.0 stops after its first part. A self-restoring
+tape brings its own restorer, and needs neither.
 
 ## What it was tested on
 
@@ -205,8 +245,10 @@ PAL and NTSC, a C64 and a C128. Each tape was read back by a second decoder
 on a PC and compared with the disk, and each restored disk with the
 original. The programs that run in a 1541 or 1571 were also run on a VICE
 changed to hold a byte from the disk until it is read, as real drives do.
-The JiffyDOS cases ran on the build before this one. The only change since
-is the version number on the first page.
+For the sides, each one was recorded on a tape of its own, the tapes were
+cut in the middle of a part, and the disk restored from what was left: from
+drives, a partition and an image file, on up to four sides.
+The JiffyDOS cases last ran before 1.0. What 1.1 adds has not run with it.
 
 **On a real machine** (an Ultimate 64 with a datasette, and a JiffyDOS ROM
 in its built-in 1541) two earlier builds had a full pass each, at Normal
@@ -217,7 +259,7 @@ way.
 
 **Not yet on a real machine:**
 
-- this build
+- this build, and reading a side's end back
 - the drive program that reads a disk fast
 - the drive program that writes one fast. An earlier form of it failed on
   the Ultimate: it took its own good writing for bad, and the disk was

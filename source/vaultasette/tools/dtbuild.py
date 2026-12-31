@@ -201,21 +201,39 @@ def rloop():
 
 
 def reader(m):
-    """the fast reader for the C64 (at $ac00: not where the packer or anything else goes), for the program with the names m"""
+    """the fast reader for the C64 (at $ad00: not where the packer or anything else goes), and what is done at a side's end
+    (side.asm), for the program with the names m"""
+    import build as B
     d, w = dread(), read('fast.asm')
     own = pieces(w)
     code = [0] * 32
     for i, c in enumerate(GCR):
         code[c] = i
     code = [i if c in GCR else 255 for c, i in enumerate(code)]
-    names = 'lba wk dkind pcur leave unused spt secbuf p0 p1 k_1571'.split()
-    prg, s = assemble(''.join('%s = %d\n' % (k, m[k]) for k in names) + read('fread.asm').replace(';loop', rloop()) + '\n'
+    names = ('lba wk dkind pcur leave unused spt secbuf p0 p1 k_1571 t0 t1 xc xr xl reu stash fetch cnum clba nbad side sideu sidet seqb tid held last isimg'
+             ' newside menu mainr mainw maind mvout dogo cbj moveit mvo mvx mover vpar sideov blob blobimg rmode pgdeck pgwork askat print prdec waitrec'
+             ' clall opencmd status opimg rdsec nodrv').split() + ['vstart']
+    prg, s = assemble(''.join('%s = %d\n' % (k, m[k]) for k in names) + texts(read('fread.asm')).replace(';loop', rloop()) + '\n'
                       + '\n'.join(own[k] for k in 'fjob frdy fsend frel fgcr memw memwr memrd fmw fmr fsig fjt fje ftrk'.split())
                       + '\nfrdec\n        byte %s\nrdend = %d\nrdcode\n' % (','.join(map(str, code)), 0x500 + len(d))
-                      + '\n'.join('        byte ' + ','.join(map(str, d[i:i + 16])) for i in range(0, len(d), 16)) + '\nfrend\n')
-    assert prg[:2] == b'\0\xac' and s['frend'] <= s['frwant'], 'the fast reader reaches $%04x' % s['frend']
-    assert [s[k] for k in ('frsec', 'frnew', 'frkrn')] == [m[k] for k in ('frsec', 'frnew', 'frkrn')]
+                      + '\n'.join('        byte ' + ','.join(map(str, d[i:i + 16])) for i in range(0, len(d), 16)) + '\n'
+                      + texts(B.texts(small(read('side.asm')))) + '\nfrend\n')
+    assert prg[:2] == b'\0\xad' and s['frend'] <= s['frwant'], 'the fast reader and side.asm reach $%04x' % s['frend']
+    assert [s[k] for k in FIXED] == [m[k] for k in FIXED]
     return prg[2:] + bytes(-(len(prg) - 2) % 256), s
+
+
+FIXED = {'frsec': 0, 'frnew': 3, 'frkrn': 6, 'skeep': 7, 'sktime': 10, 'sendck': 13, 'turn': 16, 'sfirst': 19, 'sidn': 21}  # (from $ad00)
+
+
+def verify(vpar):
+    """what reads a side's end back (vfy.asm), in place of the restorer's start: (from $2c00, to a page's end; its symbols)"""
+    s = restorer()[1]
+    names = ('nmi stuck anyid anyd ready paused id dh_mag dhseq byex askset mkcrc cls m_title print scron chunk chseq askplay qtime ev loadon lerr quiet dptr'
+             ' f_chunk pause m_check sound back gbk getkey clrmsg dec2 t0 t1 p0').split()
+    prg, v = assemble('vpar = %d\n' % vpar + ''.join('%s = %d\n' % (k, s[k]) for k in names) + texts(read('vfy.asm')))
+    assert prg[:2] == b'\0\x2c' and v['vend'] <= 0x3100 and all(v['vplace'] >> 8 == v['vplace'] + 7 >> 8 for _ in '1'), 'vfy.asm reaches $%04x' % v['vend']
+    return prg[2:] + bytes(-(len(prg) - 2) % 256), v
 
 
 GCR = 0x0a, 0x0b, 0x12, 0x13, 0x0e, 0x0f, 0x16, 0x17, 0x09, 0x19, 0x1a, 0x1b, 0x0d, 0x1d, 0x1e, 0x15
@@ -353,6 +371,7 @@ def program():
     blob = bt['header'] + bt['data'] + im
     head = len(bt['header']) + len(bt['data'])
     rows = lambda name, v: name + '\n' + '\n'.join('        byte ' + ','.join(map(str, v[i:i + 16])) for i in range(0, len(v), 16)) + '\n'
+    vf, program.verify = verify(0xcff0)
     abi = read('abi.asm')
     moved = {'dhdr': '$ca80', 'desc': '$cac0'}
     drop = 'core crchi crclo startup ibuf ot os inv secbuf ggwork pay buftop'.split()
@@ -369,8 +388,9 @@ def program():
     show = round(tape.GAP / (4 * tape.SHOW[1] + 8))
     g, big = [v[0] for v in pilots.values()], [v[1] for v in pilots.values()]
     src = (engdefs(B) + '\n' + '\n'.join(out)
-           + '\nblobimg = %d\nblobdat = %d\ncorepg = %d\nimgpg = %d\nblobpg = %d\novpg = %d\nrmode = %d\nrstart = %d\nbyex = %d\nbye2 = %d\naskset = %d\nfrsec = $ac00\nfrnew = $ac03\nfrkrn = $ac06\nfrpg = {frpg}\nc_show = 72\nc_rom = 90\n' % (
-               head, len(bt['data']), pages, len(im) >> 8, (len(blob) + 255) >> 8, len(over) >> 8, r['rmode'], r['rstart'], r['byex'], r['bye2'], r['askset'])
+           + '\nblobimg = %d\nblobdat = %d\ncorepg = %d\nimgpg = %d\nblobpg = %d\novpg = %d\nrmode = %d\nrstart = %d\nbyex = %d\nbye2 = %d\naskset = %d\n%s\nfrpg = {frpg}\nvfpg = %d\nvstart = $2c00\nc_show = 72\nc_rom = 90\n' % (
+               head, len(bt['data']), pages, len(im) >> 8, (len(blob) + 255) >> 8, len(over) >> 8, r['rmode'], r['rstart'], r['byex'], r['bye2'], r['askset'],
+               '\n'.join('%s = %d' % (k, 0xad00 + v) for k, v in FIXED.items()), len(vf) >> 8)
            + '*=$0801\n        byte $0b,$08,$0a,$00,$9e,$32,$30,$36,$31,$00,$00,$00\n'
            + texts(B.texts(small(read('backup.asm', 'look.asm', 'read.asm', 'kind.asm', 'part.asm', 'writer.asm')).replace(';%page', '{pad}') + rows('ta', ta) + rows('tb', tb) + rows('wt', wt)
                            + rows('gapl', [x & 255 for x in g + [show]]) + rows('gaph', [x >> 8 for x in g + [show]]) + rows('bigl', [x & 255 for x in big]) + rows('bigh', [x >> 8 for x in big])
@@ -379,7 +399,7 @@ def program():
                            + '\n' + some('turbo.asm', [k for k in pieces('turbo.asm') if k not in ONCE]) + '\n' + engine(B))) + '\n' + B.costs())
     n = len(re.findall(r'(?m)^\s+sta rcmd[^\n]*\n\s+bit \$d020', src))
     assert n == len(re.findall(r'(?m)^[^;\n]*st[axy] (?:rcmd|\$df01)', src)), 'an REU command without its I/O read'
-    tab = lambda at, rd=b'': 'dma_n = %d\ndmal byte %s\ndmah byte %s\ncodeend\n' % (n, ','.join('<%d' % a for a in at), ','.join('>%d' % a for a in at)) + texts(B.texts(small(once()))) + '\n' + rows('blobin', blob + bytes(-len(blob) % 256) + over + rd) + 'progend\n'
+    tab = lambda at, rd=b'': 'dma_n = %d\ndmal byte %s\ndmah byte %s\ncodeend\n' % (n, ','.join('<%d' % a for a in at), ','.join('>%d' % a for a in at)) + texts(B.texts(small(once()))) + '\n' + rows('blobin', blob + bytes(-len(blob) % 256) + over + rd + vf) + 'progend\n'
     pad = lambda k: '        byte ' + ','.join(['0'] * k) if k else ''
     _, s = assemble(src.replace('{pad}', '').replace('{frpg}', '1') + tab([0] * n))
     assert s['t0'] == s['jl'] + 2 == s['jh'] + 1 and s['t1'] == s['t0'] + 1, 'the search needs t0 behind jh'
@@ -393,6 +413,8 @@ def program():
     prg, s = assemble(src.replace('{frpg}', str(len(rd) >> 8)) + tab(at, rd))
     assert reader(s)[0] == rd and s['over'] + len(over) == f['frsec'] and len(over) & 255 == 0
     program.reader = f
+    assert s['vpar'] == 0xcff0 and s['goback'] - s['moveit'] <= s['vpar'] - s['mover'], 'the mover reaches vpar'
+    assert s['sideov'] + len(vf) <= s['blob'] and s['vkeep'] + len(vf) <= s['oldzp']
     assert s['loop0'] & 255 == 0 and s['tb'] + 93 <= s['loop0'] + 256, 'the timed loop crosses a page'
     assert s['codeend'] <= 0x5000, 'the program reaches $%04x' % s['codeend']
     assert s['blob'] + len(blob) <= 0xff00, 'the restorer is too big'
@@ -451,4 +473,7 @@ if __name__ == '__main__':
     n, y, pages = notes()
     open(os.path.join(OUT, 'notes.prg'), 'wb').write(n)
     print('notes.prg: %d bytes, %d pages' % (len(n), len(pages)))
-    print('vaultasette.prg: %d bytes; code to $%04x, loop at $%04x; reader to $%04x (the drive\'s part %d bytes)' % (len(prg), s['codeend'], s['loop0'], f['frend'], len(dread())))
+    v = program.verify
+    labels(os.path.join(OUT, 'verify.lbl'), v)
+    print('side.asm to $%04x, vfy.asm to $%04x' % (f['frend'], v['vend']))
+    print('vaultasette.prg: %d bytes; code to $%04x, loop at $%04x; reader to $%04x (the drive\'s part %d bytes)' % (len(prg), s['codeend'], s['loop0'], f['skeep1'], len(dread())))

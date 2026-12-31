@@ -180,9 +180,10 @@ def bam(img, kind):
     return (s[0x90:0xa0], s[0xa2:0xa4]) if kind < 2 else (s[4:0x14], s[0x16:0x18])
 
 
-def tape(img, speed='normal', boot=None, packer=None, tid=0x37, unused=(), name=None, pid=None, fname=b'DISK', leader=0x6a00):
+def tape(img, speed='normal', boot=None, packer=None, tid=0x37, unused=(), name=None, pid=None, fname=b'DISK', leader=0x6a00, form=int(os.environ.get('DT_FORM', 2)), sides=()):
     """the pulses, and what is on them: [(chunk, its bytes on tape, stored)]. boot: build.py's dict, for a
-    self-extracting tape. packer: payload -> (stream, how far the output runs ahead)"""
+    self-extracting tape. packer: payload -> (stream, how far the output runs ahead). form: the format's number (1: up to 1.0,
+    blocks numbered straight on). sides: the chunks that a new side begins with"""
     kind, tracks, size = kind_of(len(img))
     img, pl = img[:size], places(kind, tracks)
     sp = SPEEDS[speed]
@@ -200,14 +201,20 @@ def tape(img, speed='normal', boot=None, packer=None, tid=0x37, unused=(), name=
         seq += 1
     cs = cut(img, pl, unused)
     dh = bytearray(64)
-    dh[0:4] = b'DT\1' + bytes([bool(unused)])
+    dh[0:4] = b'DT' + bytes([form, bool(unused)])
     dh[4], dh[5] = kind, tracks
     dh[6:8], dh[8:10] = (len(pl) & 0xffff).to_bytes(2, 'little'), len(cs).to_bytes(2, 'little')
     dh[10:26], dh[26:28], dh[28:44] = screen(nm), i2, nm
     dh[44:44 + len(fname)] = fname[:16]
     out += block(tid, seq, 0x28c0, bytes(dh), DISK | STOP, SHOW if boot else sp, 0 if boot else 5 * GAP)
     seq += 1
+    base = seq
     for num, c in enumerate(cs):
+        if form > 1:
+            seq = base + 16 * num
+        if num in sides:
+            out += block(tid, seq, 0x3100, bytes(256), SIDE | STOP, sp, GAP) + [4 * sp[1] + 8] * 1000 + [90000]
+            seq += form == 1
         p = payload(img, pl, c)
         z, ahead = packer(p)
         stored = z is None or len(z) >= len(p) or BUFTOP - len(z) < PAY + ahead + 8
@@ -217,7 +224,7 @@ def tape(img, speed='normal', boot=None, packer=None, tid=0x37, unused=(), name=
             d[i:i + 2] = (v & 0xffff).to_bytes(2, 'little')
         d[6], d[7], d[18:20], d[20:22] = len(c[2]), 128 if stored else 0, bytes(c[3][0]), bytes(c[3][1])
         show = SHOWN if boot and num == 0 else 0
-        lead = GAP
+        lead = 5 * GAP if num in sides else GAP
         out += block(tid, seq, 0x29e0, bytes(d), 0, SHOW if show else sp, lead)
         seq += 1
         at, k, lead = BUFTOP - len(z), 0, 0
@@ -242,8 +249,9 @@ def tape(img, speed='normal', boot=None, packer=None, tid=0x37, unused=(), name=
 class Tape:
     """reads the turbo blocks as a perfect loader would: by the nominal lengths, h from each pilot"""
 
-    def __init__(self, pulses):
-        self.p, self.i, self.worst = pulses, 0, 0
+    def __init__(self, pulses, cut=False):
+        """cut: a block that is not whole is passed over (a tape that ran out, or was stopped, while it was written)"""
+        self.p, self.i, self.worst, self.cut = pulses, 0, 0, cut
 
     def bits(self, m, h):
         while True:
@@ -282,7 +290,12 @@ class Tape:
                 return
             start, back = self.i, self.i + 1
             self.i += 1
-            hd = self.bytes(8, 4, h)
+            try:
+                hd = self.bytes(8, 4, h)
+            except IndexError:                  # (the tape ends in it)
+                if self.cut:
+                    return
+                raise
             x = 0xa5
             for b in hd:
                 x ^= b
@@ -290,32 +303,48 @@ class Tape:
                 self.i = back
                 continue
             n = 256 * hd[5] - hd[3]
-            d = self.bytes(n + 2, (hd[6] & 3) + 2, h)
+            try:
+                d = self.bytes(n + 2, (hd[6] & 3) + 2, h)
+            except IndexError:
+                if self.cut:
+                    return
+                raise
             chk = 0
             for b in d[1:]:
                 chk ^= b
             if d[0] != 1 or chk:
+                if self.cut:
+                    self.i = back
+                    continue
                 raise ValueError('a bad block at pulse %d (number %d)' % (start, hd[1] | hd[2] << 8))
             yield hd, d[1:-1], start
 
 
-def untape(pulses, unpack):
-    """(the image, the disk's block, the blocks). unpack: (stream, length) -> payload"""
-    t = Tape(pulses)
+def untape(pulses, unpack, cut=False):
+    """(the image, the disk's block, the blocks). unpack: (stream, length) -> payload. cut: the tapes one after another, as they
+    were written: parts may come twice, and the first time not whole"""
+    t = Tape(pulses, cut)
     dh = ds = None
     img, seq, tid, num, blocks, buf, done = bytearray(), None, None, 0, [], b'', False
     for hd, d, start in t.blocks():
         blocks.append((hd, len(d), start))
-        s = hd[1] | hd[2] << 8
-        if seq is not None and (s, hd[0]) != (seq, tid):
+        s, at = hd[1] | hd[2] << 8, hd[3] | hd[4] << 8
+        first = dh and b0 + 16 * num            # (the next chunk's first block)
+        if cut and dh and hd[0] == tid and not done:
+            if s < first or s != first and s != seq:
+                continue                        # (there already, or not from its start)
+        elif seq is not None and (s, hd[0]) != (seq, tid):
             raise ValueError('block %d where %d should be' % (s, seq))
-        seq, tid, at = s + 1, hd[0], hd[3] | hd[4] << 8
+        seq, tid = s + 1, hd[0]
         if hd[6] & DISK:
-            dh = d
-            assert d[:3] == b'DT\1' and at == 0x28c0
+            dh, b0 = d, s + 1
+            assert d[:3] == b'DT\2' and at == 0x28c0
             pl = places(d[4], d[5])
         elif dh is None:
             continue
+        elif hd[6] & SIDE:                      # (its number is the next chunk's first)
+            assert s == first and at == 0x3100, "a side's end out of place"
+            seq = s
         elif at == 0x29e0:
             w = lambda i, d=d: d[i] | d[i + 1] << 8
             ds, buf, desc = d, b'', w
@@ -344,6 +373,7 @@ def untape(pulses, unpack):
                         cur = left[0] if left else None
                 img += b''.join(secs[i] for i in range(n))
                 num += 1
+                seq = b0 + 16 * num
                 done = bool(hd[6] & LAST)
     assert done and len(img) == 256 * len(pl), 'the tape ends early'
     return bytes(img), dh, blocks

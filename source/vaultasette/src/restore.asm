@@ -112,10 +112,7 @@ nextch  jsr getchunk            ; in, and its stream's crc right
 @a      lda flags
         and #f_last
         bne @end
-        lda want
-        sta cseq
-        lda want+1
-        sta cseq+1
+        jsr chseq
         lda #0
         sta ev
         jsr loadon
@@ -176,13 +173,14 @@ getchunk
         jsr scroff
 @w      lda ev                  ; the end of a side: the tape turned over
         and #f_side
-        beq @ns
+        bne @sd
+        jsr quiet               ; or it ran out before that: this chunk is on the
+        bcc @ns                 ; next one, from its start
         jsr pause
+        jsr back
+@sd     jsr pause
         jsr turnover
-        lda want
-        sta cseq
-        lda want+1
-        sta cseq+1
+        jsr chseq
         lda #0
         sta ev
         jsr loadon
@@ -199,7 +197,14 @@ getchunk
         jsr pause
         lda #0
         sta $d020
-        lda ds_num              ; the one we want?
+        jsr sound
+        bcs @bad
+        rts
+@bad    jsr again
+        jmp getchunk
+
+; sound: c clear: the chunk that is in is the one wanted, its stream as it was
+sound   lda ds_num
         cmp chunk
         bne @bad
         lda ds_num+1
@@ -223,17 +228,13 @@ getchunk
         lda c0+1
         cmp ds_crcs+1
         bne @bad
+        clc
         rts
-@bad    jsr again
-        jmp getchunk
+@bad    sec
+        rts
 
 ; again: the chunk came in wrong: its first block is wanted again
-again   lda cseq
-        sta want
-        lda cseq+1
-        sta want+1
-        lda #0
-        sta ev
+again   jsr back
 ; taperr: a bad stretch of tape: rewound, the loader takes up again at the
 ;         block it wants
 taperr  jsr pause
@@ -288,7 +289,9 @@ waitkey jsr stopkey
         beq @go
 @s      jsr deckdn              ; (down, and it stays down)
         bcc waitkey
-@go     lda #0
+@go     lda #q_first             ; (a leader, and what may lie before the block)
+        sta qtime+1
+        lda #0
         sta $d020
         jmp clrmsg
 ; stopkey: scankey; RUN/STOP: out, if there is a program to go back to
@@ -343,6 +346,63 @@ dkline  and #$10
         cmp dkw
         rts
 dkw     byte 0
+; back: the chunk from its first block again (the tape is still)
+back    lda cseq
+        sta want
+        lda cseq+1
+        sta want+1
+        lda #0
+        sta ev
+        rts
+; chseq: the number of the chunk's first block, to want and cseq (the tape is
+;        still). a tape of 1.0 or before: the next one
+chseq   lda dh_mag+2
+        cmp #2
+        bcc @o
+        lda chunk+1
+        sta t1
+        lda chunk
+        ldx #4
+@l      asl a
+        rol t1
+        dex
+        bne @l
+        sec
+        adc dhseq
+        sta want
+        lda t1
+        adc dhseq+1
+        sta want+1
+@o      lda want
+        sta cseq
+        lda want+1
+        sta cseq+1
+        rts
+; quiet: c set: no block has been heard for so long that none will come (a side
+;        that ran out while it was written has no end block). looked at all the
+;        time; timed by the picture.   uses: a
+quiet   lda hbuf+1              ; (a block's number: heard, wanted or not)
+        cmp qnum
+        beq @s
+        sta qnum
+        lda #q_next
+        sta qtime+1
+@s      lda $d011               ; the beam in the picture's other half: 100 to
+        eor qhalf               ; 120 a second
+        bpl @n
+        eor qhalf
+        sta qhalf
+        dec qtime
+        bne @n
+        dec qtime+1
+        bne @n
+        sec
+        rts
+@n      clc
+        rts
+qnum    byte 0
+qhalf   byte 0
+qtime   byte 0,q_first
 ; turnover: the next side
 turnover
         lda #<m_turn
@@ -1357,9 +1417,6 @@ m_keyo  at 23,1,"S: another drive",12
         done
 m_wait  at 17,1,"One moment, up to the tape's next stop",7
         done
-m_none  at 17,1,"No drive here can take this disk.",10
-        at 19,1,"Switch one on, then look again.",7
-        done
 needs   word m_n41,m_n71,m_n81,m_nnat
 m_n41   at 18,1,"Any 1541, 1571, 1581, CMD or SD2IEC.",7
         done
@@ -1406,24 +1463,16 @@ m_write at 17,1,"Writing track     of{>38}"
 m_fmt   at 17,1,"Formatting{>38}"
         done
 m_terr  at 17,1,"Tape error. Rewind a little.{>38}"
+        at 20,1,"If this side has ended: the next one."
         done
-m_turn  at 17,1,"The next side: put it in, rewound.{>38}"
-        done
-m_part  at 17,1,"To partition     :{>38}"
-        at 18,1,"RETURN, or + and - for the others"
-        done
-m_nopar at 20,1,"No partition there that fits this disk",10
+m_turn  at 17,1,"Next side or tape: put it in, rewound."
         done
 m_derr  at 20,1,"The drive says:",10
         at 21,1,"{>38}",10
         done
 m_nodrv at 20,1,"No drive at that number",10
         done
-m_wrong at 20,1,"Wrong kind of disk, or too small",10
-        done
 m_file  at 20,1,"The image file could not be written",10
-        done
-m_room  at 20,1,"Not enough room for the image file",10
         done
 m_retry at 23,1,"Press RETURN to try again",15
         done

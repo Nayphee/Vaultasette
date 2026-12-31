@@ -2,12 +2,14 @@
 ; vaultasette: the backup program. what the user sees, and the order of work
 ;
 ; REU while a chunk is made (512 KB):
-;   bank 0    the payload (the packer's input)
+;   bank 0    the payload (the packer's input). from $f000 on: where each chunk
+;             began (side.asm)
 ;   bank 2    the chunk's sectors as they were read (before it packs)
 ;   1 to 7    the packer's; the stream is left in 6 or 7 (and 8, in an REU
 ;             that has it)
 ;   1 to 5    then the tape's pulses, a byte each (to 7, for one that did not
 ;             pack)
+;   bank 1    this program's memory, while the restorer is in its place
 ; ------------------------------------------------------------
 kt      = $7e           ; a track and sector (kind.asm)
 ks      = $7f
@@ -26,6 +28,9 @@ pt      = $8e           ; (2)
 blob    = $dd00         ; the restorer: header, stage 1, the image from $0800
                         ; (under the I/O and the KERNAL)
 over    = $a400         ; what goes to $2b00 for its start (the packer ends before)
+sideov  = $d000         ; the same for reading a side's end back (vfy.asm): there
+                        ; from $2c00 on
+vkeep   = $7800         ; and that while the restorer is in our place (the packer's)
 blobw   = $8000         ; the same while its pulses are made (the packer's then)
 crch    = $cc00
 crcl    = $cd00
@@ -45,6 +50,7 @@ stbuf   = $cb00
 fname   = $cb40
 pinfo   = $cb60         ; (31) what a CMD drive says of a partition
 mover   = $cf00
+vpar    = $cff0         ; what vfy.asm is told, and what it says (side.asm)
 gapn    = 20            ; pulses of pilot after a chunk, times 50
 
 start   jmp init                ; (init.asm)
@@ -188,21 +194,17 @@ back2   jsr clall
 ; ------------------------------------------------------------
 dorest  stx blob+blobimg+rmode-$0800
         jsr clall
-        jsr upblob              ; (the restorer itself too: the tape's streams
-                                ; load over it. from blobw it is saved with us)
-        ldx #0
-@c      lda moveit,x
-        sta mover,x
-        inx
-        bne @c
-        lda reuok
+        jsr mvout
+; dogo: off with it, as mvout has laid it out
+dogo    lda reuok
         beq @m
         lda #2                  ; this program and what it needs, $0002 to
-        sta xc                  ; $ceff, to the REU's bank 0
-        sta xr
+        sta xc                  ; $ceff, to the REU's bank 1 (the chunk's pulses,
+        sta xr                  ; which are made again)
         lda #0
         sta xc+1
         sta xr+1
+        lda #1
         sta xr+2
         lda #<(mover-2)
         sta xl
@@ -212,6 +214,25 @@ dorest  stx blob+blobimg+rmode-$0800
         jsr reu
         lda #1
 @m      jmp mover
+mvout   jsr upblob              ; (the restorer itself too: the tape's streams
+        sei                     ; load over it, and over sideov. from there they
+        lda #>sideov            ; are saved with us)
+        ldx #>vkeep
+        jsr vcopy
+        cli
+        ldx #0
+@c      lda moveit,x
+        sta mover,x
+        inx
+        bne @c
+        rts
+vcopy   sta pt+1                ; (interrupts off)
+        stx xc+1
+        lda #0
+        sta pt
+        sta xc
+        ldx #vfpg
+        jmp pagecp
 moveit                          ; (runs at mover.  a: 0 no way back)
         sei
         pha
@@ -241,7 +262,7 @@ mvl     lda (pt),y
         inc xc+1
         cpx #ovpg+1
         bne mvn
-        lda #>over              ; its start, which goes where it unpacks later
+mvo     lda #>over              ; its start, which goes where it unpacks later
         sta pt+1
         lda #<over
         sta pt
@@ -289,7 +310,7 @@ gbr     lda mover+gbtab-gbf,x
         bit $d020
         jmp comeback
 gbtab   word 2                  ; the registers from rc64: the C64's address,
-        byte 2,0,0              ; the REU's,
+        byte 2,0,1              ; the REU's,
         word mover-2            ; the bytes, no interrupt, both counting
         byte 0,0
 gbye    at 23,1,"Press SPACE for the menu",15
@@ -317,6 +338,9 @@ comeback
         lda #$36
         sta $01
         jsr upback              ; the restorer where it belongs (dorest)
+        lda #>vkeep
+        ldx #>sideov
+        jsr vcopy
         jsr rstkey
         lda #0
         sta $d020
@@ -326,7 +350,7 @@ comeback
         lda #$1b
         sta $d011
         jsr motoff
-        jmp menu
+cbj     jmp menu                ; (or where side.asm goes on)
 
 ; ------------------------------------------------------------
 ; backup  isimg: 0 a disk, 1 an image file
@@ -442,6 +466,10 @@ backup  jsr pgask
         sta sideu+1
         sta sidet
         sta sidet+1
+        sta sfirst
+        sta sfirst+1
+        sta sidn
+        sta newside
         sta last
         sta ubtr
         sta ubt
@@ -450,12 +478,15 @@ backup  jsr pgask
         lda #1
         sta wk
         jsr pgwork
-@chunk  jsr rdchunk
+; mainr: a chunk at a time, from where the walk is.  mainw: the one that has been
+; made, to tape.  maind: all of them are there
+mainr   jsr skeep
+        jsr rdchunk
         jsr order
         jsr mkpay
         jsr packit
         jsr mkdesc
-        jsr wrchunk
+mainw   jsr wrchunk
         lda #<b_tape
         ldx #0
         jsr bar
@@ -463,8 +494,9 @@ backup  jsr pgask
         bne @l
         inc cnum+1
 @l      lda last
-        beq @chunk
-        jsr clall
+        beq mainr
+        jsr sendck
+maind   jsr clall
         lda #<p_done
         ldy #>p_done
         jsr page
@@ -1022,20 +1054,7 @@ askimg  ldx askrw               ; (what is on the row it is typed on would be
         bcs @none
         jsr imgkind
         bcs @what
-        lda inlen               ; with "0:" before it: a name with $ or # in
-        clc                     ; front is only that
-        adc #2
-        ldx #<(dirfn+1)
-        ldy #>(dirfn+1)
-        jsr setnam
-        lda #2
-        ldx dev
-        ldy #2
-        jsr setlfs
-        jsr open
-        bcs @nodrv
-        jsr status
-        bcs @err
+        jsr opimg
         lda $dc04               ; (an id for a disk formatted from it)
         and #15
         ora #$41
@@ -1048,7 +1067,6 @@ askimg  ldx askrw               ; (what is on the row it is typed on would be
         sta leave
         rts
 @nodrv  jmp nodrv
-        jmp gomenu
 @none   jsr status              ; (or no disk to look on)
         bcs @err
         lda #<m_nofil
@@ -1057,6 +1075,28 @@ askimg  ldx askrw               ; (what is on the row it is typed on would be
 @what   lda #<m_noimg
         ldy #>m_noimg
         jmp gomenu
+@err    jmp drverr
+; opimg: the image file fname (in dirfn as well) open as file 2
+opimg   ldx #$ff                ; with "0:" before it: a name with $ or # in
+@n      inx                     ; front is only that
+        lda fname,x
+        bne @n
+        inx
+        inx
+        txa
+        ldx #<(dirfn+1)
+        ldy #>(dirfn+1)
+        jsr setnam
+        lda #2
+        ldx dev
+        ldy #2
+        jsr setlfs
+        jsr open
+        bcs @nodrv
+        jsr status
+        bcs @err
+        rts
+@nodrv  jmp nodrv
 @err    jmp drverr
 
 ; dirop: the directory of dirfn (a characters) as file 3.  c set: no drive
@@ -1243,7 +1283,7 @@ mkhdr   lda #$44
         sta dh_mag
         lda #$54
         sta dh_mag+1
-        lda #1
+        lda #2
         sta dh_mag+2
         lda leave
         sta dh_flg
@@ -1813,14 +1853,12 @@ m_min   text " min "
         byte 0
 m_s     text " s"
         byte 0
-m_turn  text "End of this side. Press STOP on tape,"
-        byte 13
-        text "and turn it over."
-        byte 0
 m_stopd byte $96
         text "The tape stopped."
-        byte 13
-        text "This part will be written again."
+        byte 0
+m_full  text "Has it run to its end?   Y/N"
+        byte 0
+m_again text "Then this part is written again."
         byte 0
 m_done  byte $99,$ba
         text " Done. The backup is on tape."

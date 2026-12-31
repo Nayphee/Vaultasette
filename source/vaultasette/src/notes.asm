@@ -168,13 +168,14 @@ key     jsr getin
         beq @p
         cmp #$9d
         beq @p
-        sec                     ; a number: that page
-        sbc #$31
+        sec                     ; a number: that page (0: the tenth)
+        sbc #$30
         bcc key
-        cmp #pages-1
+        bne @d
+        lda #10
+@d      cmp #pages
         bcs key
-        adc #1                  ; (c is clear)
-        bne @s                  ; (always)
+        bcc @s                  ; (always)
 @c      lda #0
         beq @s                  ; (always)
 @n      inx

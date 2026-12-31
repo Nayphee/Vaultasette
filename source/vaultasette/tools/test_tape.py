@@ -112,9 +112,10 @@ def stopped(o, d):
             if (hi[0] | (hi[1] & 7) << 8) >= 0x100 + (33000 >> 8):
                 break
         b.deck(0)
-        b.until('waitrec@l')
+        b.until('getin')
         used = [int.from_bytes(b.v.read(b.s[k], 2), 'little') for k in ('sideu', 'psec')]
-        said = 'TAPE STOPPED' in text(b.v) and used[0] == used[1] > 0      # (the side is that much shorter)
+        said = 'TAPE STOPPED' in text(b.v) and 'RUN TO ITS END' in text(b.v) and used[0] == used[1] > 0      # (the side is that much shorter)
+        b.key('N')
         b.space()
         end = b.until('back2', 'gomenu')
     finally:
@@ -132,7 +133,18 @@ def stopped(o, d):
 
 
 def turned(o, d):
-    """two chunks and a side with room for one: turned over in the writing and in the reading"""
+    """two chunks and a side with room for one: turned over in the writing and in the reading. (its end is not read back here:
+    test_sides.py)"""
+    def skip():
+        """RUN/STOP where the side's end is to be read back; the deck's switch may stick"""
+        go = object.__new__(TR.Run)
+        go.v, go.s = b.v, {**dtbuild.restorer()[1], **dtbuild.program.verify}
+        go.until('waitup@d')
+        shown = 'WHAT HAS COME THROUGH' in text(b.v)
+        go.press(' ') if 'stick' in o else b.deck(0)
+        go.until('askset@l')
+        go.press('\3')
+        return shown
     src = os.path.join(d, 'src.d81')            # (3,200 sectors: two chunks whatever is in them)
     img = disk(2, 80, 1, 33, only=(40,), bam=True)
     open(src, 'wb').write(img)
@@ -143,15 +155,18 @@ def turned(o, d):
         b.until('wrchunk')
         b.until('rdchunk')
         b.v.write(b.s['sideu'], (294).to_bytes(2, 'little'))    # (4 min 54 of 5 gone)
-        b.until('wrchunk@up')
-        said = 'TURN IT OVER' in text(b.v)
+        b.until('dogo')
+        said = skip()
         if 'stick' in o:                        # (the switch stays closed: SPACE each time)
             for l in ('waitup@d', 'waitrec@l', 'waitrec@w', 'waitrec@x'):
                 b.v.feed(b' ')
                 b.until(l)
         else:
-            b.deck(0)
+            b.until('waitrec@l')
+            said = said and 'NOT READ BACK' in text(b.v) and 'PART 2 GOES ON THE NEXT' in text(b.v)
             b.space()
+        b.until('dogo')                         # (the last one ends near its end too: 5 minutes)
+        said = skip() and said
         end = b.until('back2', 'gomenu')
     finally:
         b.close()

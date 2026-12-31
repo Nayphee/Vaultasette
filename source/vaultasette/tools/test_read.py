@@ -207,7 +207,7 @@ def run(k):
                 v.write(0x5000, r.randbytes(0x5400))    # (the packer's tables)
                 if byte(s['last']):
                     break
-                b.regs(PC=s['backup@chunk'], SP=v.registers()['SP'] + 2)
+                b.regs(PC=s['mainr'], SP=v.registers()['SP'] + 2)
         secs = (v.clock() - a0) / (1022730 if 'ntsc' in o else 985248) if clock else 0
         took = '%.1f s of the C64\'s time' % secs if clock else 'faults'
         nbad = int.from_bytes(v.read(s['nbad'], 2), 'little')
@@ -246,7 +246,7 @@ def starts(k, n=40):
     try:
         begin(b, {'leave': 1})
         b.until('order')
-        b.regs(PC=s['backup@chunk'], SP=v.registers()['SP'] + 2)
+        b.regs(PC=s['mainr'], SP=v.registers()['SP'] + 2)
         b.until(f['fjob'])
         v.snapshot(d + '/s.vsf')
         for i in range(n):

@@ -42,7 +42,16 @@ def packing(prg, s, p, top, depth):
     m.load(s['reutop'], bytes([top]))
     m.load(s['depth'], bytes([depth]))
     m.load(s['tick'], b'\x60')                  # (no keys, no picture)
+    # what it is to leave alone: the reader and side.asm, vfy.asm's place, and where each chunk began (dtbuild.py, side.asm)
+    keep = [(0xad00, 0xec0), (0xd000, 0xd00)]
+    mark = bytes((i * 7 ^ i >> 5) & 255 for i in range(4096))
+    for a, k in keep:
+        m.load(a, mark[:k])
+    m.reu_load(0xf000, mark)
     m.call(s['pack'])
+    for a, k in keep:
+        assert bytes(m.s.mem[a + i] for i in range(k)) == mark[:k], 'the packer wrote to the place at $%04x' % a
+    assert m.reu_read(0xf000, 4096) == mark, "the packer wrote to the chunks' places in the REU"
     if m.s.p & 1:
         return None, None, 0
     g = lambda k, n=2: int.from_bytes(bytes(m.s.mem[s[k] + i] for i in range(n)), 'little')
@@ -346,6 +355,11 @@ def run(a):
         mp, _ = tape.tape(got, sp, dtbuild.boot(sp) if 'self' in o else None, pk, unused=gone)
         A, B = plan(ps, bl), plan(mp, tape.untape(mp, tape.unpack)[2])
         off_ = [(x, y) for x, y in zip(A, B) if x[:5] != y[:5] or not -.02 < x[5] - y[5] < .3]
+        # (the first chunk of all may go out in two runs: with 2 seconds of pilot at the first block that would begin past
+        # $58000, writer.asm eblk; nowhere else)
+        far = [(x, y) for x, y, (_, _, at) in zip(A, B, bl) if at - round(x[5] * 985248 / x[4]) >= 0x48000 - 300]
+        if far and off_ == far[:1] and off_[0][0][:5] == off_[0][1][:5] and 1.9 < off_[0][0][5] < 2.1 and 'self' in o:
+            off_ = []
         if len(A) != len(B) or off_:
             end = 'not the tape of the model'
             out.append('%s: %d blocks for %d; %s' % (end, len(A), len(B), off_[:4]))
@@ -355,7 +369,7 @@ def run(a):
         nm = nm_.upper().encode().ljust(16, b'\xa0') if 'image' in o else nm      # (an image file: the file's name)
         f = nm.split(b'\xa0')[0]
         f = bytes(0x2e if c in b',:*?="@' or not i and c in b'$#' else c for i, c in enumerate(f)) or b'D'
-        w = b'DT\1' + bytes([bool(gone), kind, tracks]) + (size // 256 & 0xffff).to_bytes(2, 'little') + b'\0\0' + tape.screen(nm) + i2 + nm + f.ljust(20, b'\0')
+        w = b'DT\2' + bytes([bool(gone), kind, tracks]) + (size // 256 & 0xffff).to_bytes(2, 'little') + b'\0\0' + tape.screen(nm) + i2 + nm + f.ljust(20, b'\0')
         if bytes(dh[:26]) + bytes(dh[28:]) != w[:26] + w[28:] or dh[26:28] != i2 and 'image' not in o:
             end = 'the disk\'s block'
             out.append('%s:\n%s, not\n%s' % (end, bytes(dh).hex(), w.hex()))
@@ -372,8 +386,8 @@ def back_to_menu(b, go, key=' '):
     now = b.whole()
     bad = [0x200 + i for i, x in enumerate(b.kept) if now[i] != x and not 0x277 <= 0x200 + i < 0x318 and not 0x31a <= 0x200 + i < 0x800
            and not 0xcf00 <= 0x200 + i < b.s['blob'] and i < 0xfd00
-           and not b.s['blobw'] <= 0x200 + i < b.s['over'] and 0x200 + i != b.s['blob'] + b.s['blobimg'] + go.s['rmode'] - 0x800]
-    # (but its keys, its picture, the mover, the packer's room, and what the restorer was asked to do)
+           and not b.s['blobw'] <= 0x200 + i < b.s['over'] and not b.s['vkeep'] <= 0x200 + i < b.s['oldzp'] and 0x200 + i != b.s['blob'] + b.s['blobimg'] + go.s['rmode'] - 0x800]
+    # (but its keys, its picture, the mover, the packer's room and its buffers, and what the restorer was asked to do)
     scr = text(b.v)
     r = b.v.registers()
     if bad:

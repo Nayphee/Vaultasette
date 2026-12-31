@@ -14,7 +14,7 @@
    7  What drives take
    8  When something goes wrong
    9  JiffyDOS and turbos
-
+   0  More than one side
 
 Press a number, or SPACE for each page
 in turn.
@@ -70,7 +70,7 @@ deck and tape you have checked.
 #Minutes a side
 45 for a C90. It asks for each side
 in time, on as many tapes as it needs.
-0: it never asks.
+0: it goes on until you press STOP.
 = How long it takes
 #Tape, at most (when nothing packs)
                Normal     Turbo
@@ -170,7 +170,23 @@ top speed by themselves to pack.
 !the cassette port. A turbo set by hand
 !has to be at 1 MHz for a backup.
 
-#Vaultasette 1.0
+#Vaultasette 1.1
 #Copyright (c) 2026 Nathan Butcher,
 #driven by Claude Opus 5.6.
 #zlib licence
+= More than one side
+#Before the next side goes in
+The end of this one is read back: what
+lies on the leader does not come back.
+
+1 Wind back as far as it says. SPACE,
+  then PLAY.
+2 It checks the side's last parts.
+3 The next side begins with the first
+  part that did not come back.
+
+#The tape ran out?
+Press STOP on the deck, answer Y, and
+do the same.
+
+!Leave the disk in the drive.

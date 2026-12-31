@@ -30,8 +30,14 @@ secbuf  = ggwork+$500   ; (256, and what makes a disk's block of it round it)
 pay     = $3300         ; the payload, up to 51,456 bytes
 buftop  = $ff00         ; streams end here
 maxdata = 200           ; data sectors a chunk
+q_first = 40            ; nothing more comes when the tape has been silent for so
+                        ; many times 128 frames: before a first block, after one
+q_next  = 12
 ; the disk's block
-dh_mag  = dhdr          ; "dt", the format's number
+dh_mag  = dhdr          ; "dt", the format's number. 2: a chunk's blocks are numbered
+                        ; from the disk's own + 1 + 16 * the chunk, on whatever
+                        ; tape it is; the side's end has the number of the chunk that
+                        ; comes next. 1 (up to 1.0): straight on, the side's end too
 dh_flg  = dhdr+3        ; bit 0: blocks in the maps were unused: need not be written
 dh_kind = dhdr+4
 dh_trk  = dhdr+5        ; tracks
