@@ -1,0 +1,176 @@
+; the pages of the notes program: "= " a page's name, then its 17 lines at
+; most, of 38 letters at most. a line that starts with # is white, with !
+; yellow, the others are grey. the first page is the contents
+= Contents
+#Vaultasette puts a disk on a cassette,
+#and puts it back.
+
+   1  What you need
+   2  Making a backup
+   3  The questions it asks
+   4  How long it takes
+   5  Checking a tape
+   6  Restoring
+   7  What drives take
+   8  When something goes wrong
+   9  JiffyDOS and turbos
+
+
+Press a number, or SPACE for each page
+in turn.
+= What you need
+#To back up
+C64 or C128 (in C64 mode), PAL or NTSC
+An REU of 512 KB. A larger one saves
+tape on disks that hardly pack.
+A datasette and a disk drive
+
+#To restore
+The same, but no REU
+
+#What it backs up
+Disks: 1541, 1571 and 1581
+CMD FD, HD and RAMLink: one partition
+at a time, of any kind
+Image files: .d64 .d71 .d81 and native
+.dnp files
+
+Copy protection does not come along.
+= Making a backup
+1 F1 for a disk or CMD partition, F3
+  for an image file.
+2 Answer the questions (next page).
+3 Set the tape. The motor runs: wind
+  it to where the backup is to start,
+  then press STOP on it, and SPACE.
+4 Press RECORD and PLAY when it asks,
+  not before.
+5 Leave them down until it says Done.
+  The motor stops while it reads and
+  packs, and starts by itself.
+
+!Then check the tape with F7 before you
+!trust it.
+
+Any key while it packs shows how far
+it is.
+= The questions
+#Leave out unused blocks?
+Y saves tape and time. Deleted files
+are lost then.
+
+#A self-restoring tape?
+Y: the tape needs no other program. It
+takes about half a minute more.
+
+#The tape's speed
+Start with Normal. Use Turbo only on a
+deck and tape you have checked.
+
+#Minutes a side
+45 for a C90. It asks for each side
+in time, on as many tapes as it needs.
+0: it never asks.
+= How long it takes
+#Tape, at most (when nothing packs)
+               Normal     Turbo
+A full 1541     5 min     4 min
+A full 1581    21 min    16 min
+A full 16 MB  6 h 56    5 h 20
+
+#Packing
+A full 1541 disk takes 10 minutes or
+so on an Ultimate 64 at 64 MHz, where
+it packs harder too, and 1 to 2 hours
+on a C64 at 1 MHz.
+
+#The disk, read or written
+1541: 2 minutes. 1571: 3 and a half.
+Other drives: at their own speed.
+= Checking a tape
+F7 reads a tape to its end and writes
+nothing. It needs no disk.
+
+1 Rewind to before the backup. Past
+  its start it waits for the next one.
+2 F7, set the tape, STOP, then SPACE.
+3 PLAY when it asks.
+
+After a tape error rewind a little,
+press STOP, then SPACE, then PLAY. It
+goes on at the block it wants.
+
+If the same place fails each time,
+clean the deck's head and try again.
+If that does not help, make the backup
+again at a slower speed.
+= Restoring
+A self-restoring tape: LOAD and RUN.
+Any tape: F5 in Vaultasette.
+
+1 The tape starts, then stops while it
+  looks for drives. It lists up to 7.
+2 Choose one with + and -, and press
+  RETURN. S looks again.
+3 Say if it is to format the disk.
+4 Put the disk in and press RETURN.
+5 Leave PLAY down. The tape stops for
+  the writing and goes on by itself.
+
+!Everything on that disk is lost.
+
+A self-restoring tape resets the C64
+at the end. F5 goes back to the menu.
+= What drives take
+#Backup    To a disk     As a file
+1541      1541 1570     1571 1581
+          1571 CMD      CMD SD2IEC
+
+1571      1571 CMD      1581 CMD
+                        SD2IEC
+
+1581      1581 CMD      CMD SD2IEC
+
+native    CMD           CMD SD2IEC
+                        1581 (small)
+
+Small: up to 12 tracks of 64 KB.
+
+No such drive? The tape stays good.
+Restore it when you have one, or keep
+it as an image file.
+= When it goes wrong
+#It asks for STOP, no key is down
+The deck's switch sticks. Press SPACE.
+
+#A tape error
+Rewind a little, STOP, SPACE, PLAY.
+
+#A disk error, or the drive is off
+It says what is wrong. Put that right
+and press the key it names.
+
+#A block it could not read
+It goes on tape as zeros. The end of
+the backup says how many there were.
+
+#No drive can take the backup
+Switch one on that can, then press S.
+= JiffyDOS and turbos
+#JiffyDOS
+It works, but cannot LOAD from tape.
+For a self-restoring tape, switch to
+the C64's own KERNAL or use F5.
+
+#Turbos
+An Ultimate 64 with turbo registers
+on, a Turbo Chameleon and a C128 go to
+top speed by themselves to pack.
+!Switch a SuperCPU off: it cannot reach
+!the cassette port. A turbo set by hand
+!has to be at 1 MHz for a backup.
+
+#Vaultasette 1.0
+#Copyright (c) 2026 Nathan Butcher,
+#driven by Claude Opus 5.6.
+#zlib licence

@@ -1,0 +1,670 @@
+== backup: menu
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette                  Main menu |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4|       ⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢       |
+  |       cccccccccccccccccccccccccc       |
+ 5|         Vaultasette 1.0      A         |
+  |       shhhhhhhhhhhhhhhhhhhhhhhhs       |
+ 6|         Disk to tape backup            |
+  |       suuuuuuuuuuuuuuuuuuuuuuuus       |
+ 7|              ⡰⡮        ⡰⡮              |
+  |       shhhhh ff vvvvvv ff hhhhhs       |
+ 8|              ⡭⡽        ⡭⡽              |
+  |       shhhhh ff vvvvvv ff hhhhhs       |
+ 9|       ⡢⡢⡢⡢⡢                ⡢⡢⡢⡢⡢       |
+  |       ssssssssssssssssssssssssss       |
+11|        F1   Back up a disk             |
+  |       uuuu  1111 11 1 1111             |
+13|        F3   Back up an image file      |
+  |       uuuu  1111 11 11 11111 1111      |
+15|        F5   Restore from a tape        |
+  |       uuuu  1111111 1111 1 1111        |
+17|        F7   Check a tape               |
+  |       uuuu  11111 1 1111               |
+19|        Q    Quit                       |
+  |       uuuu  1111                       |
+21| REU ready                              |
+  | fff fffff                              |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+23| Copyright (c) 2026 Nathan Butcher,     |
+  | ccccccccc ccc cccc cccccc cccccccc     |
+24| driven by Claude Opus 5.6. zlib licence|
+  | cccccc cc cccccc cccc cccc cccc ccccccc|
+== backup: which drive
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette             Back up a disk |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| Drive (8)?                             |
+  | fffff ffff                             |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+== backup: every question
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette             Back up a disk |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| Found: 1541 disk, 35 tracks            |
+  | ffffff 1111 11111 11 111111            |
+ 6| Leave out unused blocks?  Y/N   Yes    |
+  | fffff fff ffffff fffffff  fff   111    |
+ 8| A self-restoring tape?    Y/N   Yes    |
+  | f ffffffffffffff fffff    fff   111    |
+10| The tape's speed                Normal |
+  | fff ffffff fffff                111111 |
+11| 1 Safe  2 Normal  3 Fast  4 Turbo      |
+  | f ffff  f ffffff  f ffff  f fffff      |
+13| 683 blocks: at most 6 min of tape      |
+  | 111 1111111 11 1111 1 111 11 1111      |
+15| Minutes a side (0: no end)      45     |
+  | fffffff f ffff fff ff ffff      11     |
+17| Name on tape (RETURN: the disk's)      |
+  | ffff ff ffff ffffffff fff fffffff      |
+18| ?                                      |
+  | f                                      |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+== backup: the tape to be set
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette               Set the tape |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢ |
+  | bbbbbb  bbbbbb  111111  111111  111111 |
+ 5|  REC     PLAY    REW     FFWD    STOP  |
+  | rrrrrr  rrrrrr  hhhhhh  hhhhhh  hhhhhh |
+ 6| ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢ |
+  | rrrrrr  rrrrrr  hhhhhh  hhhhhh  hhhhhh |
+11| Wind the tape to where it is to start, |
+  | 7777 777 7777 77 77777 77 77 77 777777 |
+12| then press STOP on it, and SPACE here. |
+  | 7777 77777 7777 77 777 777 77777 77777 |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+23| RUN/STOP: back to the menu             |
+  | ccccccccc cccc cc ccc cccc             |
+== backup: RECORD and PLAY
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette               Set the tape |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢ |
+  | aaaaaa  111111  bbbbbb  bbbbbb  bbbbbb |
+ 5|  REC     PLAY    REW     FFWD    STOP  |
+  | qqqqqq  hhhhhh  rrrrrr  rrrrrr  rrrrrr |
+ 6| ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢ |
+  | qqqqqq  hhhhhh  rrrrrr  rrrrrr  rrrrrr |
+11| Press RECORD and PLAY on tape.         |
+  | 77777 777777 777 7777 77 77777         |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+23| RUN/STOP: back to the menu             |
+  | ccccccccc cccc cc ccc cccc             |
+== backup: it reads
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette                 Backing up |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| Name     test disk                     |
+  | cccc     1111 1111                     |
+ 5| Disk     1541 disk, 35 tracks          |
+  | cccc     1111 11111 11 111111          |
+ 6| Tape     Normal, restores itself       |
+  | cccc     1111111 11111111 111111       |
+ 7| Used     0 min 41 s                    |
+  | cccc     1 111 11 1                    |
+ 8| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+10| Read                                   |
+  | cccc     jjjjjjjjrrrrrrrrrrrrrrrrrrrr  |
+12| On tape                                |
+  | cc cccc  jjjjjjjjrrrrrrrrrrrrrrrrrrrr  |
+14| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+16| Reading track 11                       |
+  | fffffff fffff ff                       |
+19| Leave the tape's keys down to the end. |
+  | 77777 777 777777 7777 7777 77 777 7777 |
+20| The picture goes off while it works.   |
+  | ccc ccccccc cccc ccc ccccc cc cccccc   |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+23| Any key while it packs: how far it is  |
+  | ccc ccc ccccc cc cccccc ccc ccc cc cc  |
+== backup: it writes
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette                 Backing up |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| Name     test disk                     |
+  | cccc     1111 1111                     |
+ 5| Disk     1541 disk, 35 tracks          |
+  | cccc     1111 11111 11 111111          |
+ 6| Tape     Normal, restores itself       |
+  | cccc     1111111 11111111 111111       |
+ 7| Used     0 min 41 s                    |
+  | cccc     1 111 11 1                    |
+ 8| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+10| Read                                   |
+  | cccc     jjjjjjjjjjjjjjjjrrrrrrrrrrrr  |
+12| On tape                                |
+  | cc cccc  jjjjjjjjrrrrrrrrrrrrrrrrrrrr  |
+14| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+16| Writing tape: 0 min 3 s                |
+  | fffffff fffff f fff f f                |
+19| Leave the tape's keys down to the end. |
+  | 77777 777 777777 7777 7777 77 777 7777 |
+20| The picture goes off while it works.   |
+  | ccc ccccccc cccc ccc ccccc cc cccccc   |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+23| Any key while it packs: how far it is  |
+  | ccc ccc ccccc cc cccccc ccc ccc cc cc  |
+== backup: done
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette                       Done |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| Name     test disk                     |
+  | cccc     1111 1111                     |
+ 5| Disk     1541 disk, 35 tracks          |
+  | cccc     1111 11111 11 111111          |
+ 6| Tape     Normal, restores itself       |
+  | cccc     1111111 11111111 111111       |
+ 7| Used     0 min 50 s                    |
+  | cccc     1 111 11 1                    |
+ 8| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+10| ⡺ Done. The backup is on tape.         |
+  | d ddddd ddd dddddd dd dd ddddd         |
+12| F7 on the menu checks the tape         |
+  | ff ff fff ffff ffffff fff ffff         |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+23| Press a key for the menu               |
+  | fffff f fff fff fff ffff               |
+== backup: no such file
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette      Back up an image file |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| Drive (8)?                             |
+  | fffff ffff                             |
+ 6| Image file ($ for a list)              |
+  | fffff ffff ff fff f fffff              |
+ 7| ? nothing                              |
+  | f 1111111                              |
+19| No such file                           |
+  | aa aaaa aaaa                           |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+23| Press a key for the menu               |
+  | fffff f fff fff fff ffff               |
+== backup: m_stopd
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette               Set the tape |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢ |
+  | bbbbbb  bbbbbb  111111  111111  111111 |
+ 5|  REC     PLAY    REW     FFWD    STOP  |
+  | rrrrrr  rrrrrr  hhhhhh  hhhhhh  hhhhhh |
+ 6| ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢ |
+  | rrrrrr  rrrrrr  hhhhhh  hhhhhh  hhhhhh |
+ 8| The tape stopped.                      |
+  | aaa aaaa aaaaaaaa                      |
+ 9| This part will be written again.       |
+  | aaaa aaaa aaaa aa aaaaaaa aaaaaa       |
+11| Wind the tape to where it is to start, |
+  | 7777 777 7777 77 77777 77 77 77 777777 |
+12| then press STOP on it, and SPACE here. |
+  | 7777 77777 7777 77 777 777 77777 77777 |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+23| RUN/STOP: back to the menu             |
+  | ccccccccc cccc cc ccc cccc             |
+== backup: m_turn
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette               Set the tape |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢ |
+  | bbbbbb  bbbbbb  111111  111111  111111 |
+ 5|  REC     PLAY    REW     FFWD    STOP  |
+  | rrrrrr  rrrrrr  hhhhhh  hhhhhh  hhhhhh |
+ 6| ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢  ⡢⡢⡢⡢⡢⡢ |
+  | rrrrrr  rrrrrr  hhhhhh  hhhhhh  hhhhhh |
+ 8| End of this side. Press STOP on tape,  |
+  | fff ff ffff fffff fffff ffff ff fffff  |
+ 9| and turn it over. written again.       |
+  | fff ffff ff fffff aaaaaaa aaaaaa       |
+11| Wind the tape to where it is to start, |
+  | 7777 777 7777 77 77777 77 77 77 777777 |
+12| then press STOP on it, and SPACE here. |
+  | 7777 77777 7777 77 777 777 77777 77777 |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+23| RUN/STOP: back to the menu             |
+  | ccccccccc cccc cc ccc cccc             |
+== other: no REU
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette                  Main menu |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4|       ⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢       |
+  |       cccccccccccccccccccccccccc       |
+ 5|         Vaultasette 1.0      A         |
+  |       shhhhhhhhhhhhhhhhhhhhhhhhs       |
+ 6|         Disk to tape backup            |
+  |       suuuuuuuuuuuuuuuuuuuuuuuus       |
+ 7|              ⡰⡮        ⡰⡮              |
+  |       shhhhh ff vvvvvv ff hhhhhs       |
+ 8|              ⡭⡽        ⡭⡽              |
+  |       shhhhh ff vvvvvv ff hhhhhs       |
+ 9|       ⡢⡢⡢⡢⡢                ⡢⡢⡢⡢⡢       |
+  |       ssssssssssssssssssssssssss       |
+11|        F1   Back up a disk             |
+  |       rrrr  bbbb bb b bbbb             |
+13|        F3   Back up an image file      |
+  |       rrrr  bbbb bb bb bbbbb bbbb      |
+15|        F5   Restore from a tape        |
+  |       uuuu  1111111 1111 1 1111        |
+17|        F7   Check a tape               |
+  |       uuuu  11111 1 1111               |
+19|        Q    Quit                       |
+  |       uuuu  1111                       |
+21| No 512 KB REU: F1 and F3 need one      |
+  | aa aaa aa aaaa aa aaa aa aaaa aaa      |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+23| Copyright (c) 2026 Nathan Butcher,     |
+  | ccccccccc ccc cccc cccccc cccccccc     |
+24| driven by Claude Opus 5.6. zlib licence|
+  | cccccc cc cccccc cccc cccc cccc ccccccc|
+== other: a SuperCPU
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette                  Main menu |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4|       ⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢       |
+  |       cccccccccccccccccccccccccc       |
+ 5|         Vaultasette 1.0      A         |
+  |       shhhhhhhhhhhhhhhhhhhhhhhhs       |
+ 6|         Disk to tape backup            |
+  |       suuuuuuuuuuuuuuuuuuuuuuuus       |
+ 7|              ⡰⡮        ⡰⡮              |
+  |       shhhhh ff vvvvvv ff hhhhhs       |
+ 8|              ⡭⡽        ⡭⡽              |
+  |       shhhhh ff vvvvvv ff hhhhhs       |
+ 9|       ⡢⡢⡢⡢⡢                ⡢⡢⡢⡢⡢       |
+  |       ssssssssssssssssssssssssss       |
+11|        F1   Back up a disk             |
+  |       rrrr  bbbb bb b bbbb             |
+13|        F3   Back up an image file      |
+  |       rrrr  bbbb bb bb bbbbb bbbb      |
+15|        F5   Restore from a tape        |
+  |       rrrr  bbbbbbb bbbb b bbbb        |
+17|        F7   Check a tape               |
+  |       rrrr  bbbbb b bbbb               |
+19|        Q    Quit                       |
+  |       uuuu  1111                       |
+21| Switch the SuperCPU off to use a tape  |
+  | aaaaaa aaa aaaaaaaa aaa aa aaa a aaaa  |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+23| Copyright (c) 2026 Nathan Butcher,     |
+  | ccccccccc ccc cccc cccccc cccccccc     |
+24| driven by Claude Opus 5.6. zlib licence|
+  | cccccc cc cccccc cccc cccc cccc ccccccc|
+== other: a C128
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette                  Main menu |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4|       ⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢       |
+  |       cccccccccccccccccccccccccc       |
+ 5|         Vaultasette 1.0      A         |
+  |       shhhhhhhhhhhhhhhhhhhhhhhhs       |
+ 6|         Disk to tape backup            |
+  |       suuuuuuuuuuuuuuuuuuuuuuuus       |
+ 7|              ⡰⡮        ⡰⡮              |
+  |       shhhhh ff vvvvvv ff hhhhhs       |
+ 8|              ⡭⡽        ⡭⡽              |
+  |       shhhhh ff vvvvvv ff hhhhhs       |
+ 9|       ⡢⡢⡢⡢⡢                ⡢⡢⡢⡢⡢       |
+  |       ssssssssssssssssssssssssss       |
+11|        F1   Back up a disk             |
+  |       uuuu  1111 11 1 1111             |
+13|        F3   Back up an image file      |
+  |       uuuu  1111 11 11 11111 1111      |
+15|        F5   Restore from a tape        |
+  |       uuuu  1111111 1111 1 1111        |
+17|        F7   Check a tape               |
+  |       uuuu  11111 1 1111               |
+19|        Q    Quit                       |
+  |       uuuu  1111                       |
+21| REU ready.  Turbo: C128, 2 MHz         |
+  | fff ffffff  ffffff fffff f fff         |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+23| Copyright (c) 2026 Nathan Butcher,     |
+  | ccccccccc ccc cccc cccccc cccccccc     |
+24| driven by Claude Opus 5.6. zlib licence|
+  | cccccc cc cccccc cccc cccc cccc ccccccc|
+== other: a turbo set by hand
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette                  Main menu |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4|       ⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢       |
+  |       cccccccccccccccccccccccccc       |
+ 5|         Vaultasette 1.0      A         |
+  |       shhhhhhhhhhhhhhhhhhhhhhhhs       |
+ 6|         Disk to tape backup            |
+  |       suuuuuuuuuuuuuuuuuuuuuuuus       |
+ 7|              ⡰⡮        ⡰⡮              |
+  |       shhhhh ff vvvvvv ff hhhhhs       |
+ 8|              ⡭⡽        ⡭⡽              |
+  |       shhhhh ff vvvvvv ff hhhhhs       |
+ 9|       ⡢⡢⡢⡢⡢                ⡢⡢⡢⡢⡢       |
+  |       ssssssssssssssssssssssssss       |
+11|        F1   Back up a disk             |
+  |       rrrr  bbbb bb b bbbb             |
+13|        F3   Back up an image file      |
+  |       rrrr  bbbb bb bb bbbbb bbbb      |
+15|        F5   Restore from a tape        |
+  |       uuuu  1111111 1111 1 1111        |
+17|        F7   Check a tape               |
+  |       uuuu  11111 1 1111               |
+19|        Q    Quit                       |
+  |       uuuu  1111                       |
+21| Set the computer to 1 MHz for a backup |
+  | aaa aaa aaaaaaaa aa a aaa aaa a aaaaaa |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+23| Copyright (c) 2026 Nathan Butcher,     |
+  | ccccccccc ccc cccc cccccc cccccccc     |
+24| driven by Claude Opus 5.6. zlib licence|
+  | cccccc cc cccccc cccc cccc cccc ccccccc|
+== other: F7: the tape to be set
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette                      Check |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| Name                                   |
+  | cccc                                   |
+ 5| Disk                                   |
+  | cccc                                   |
+ 6| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+17| Rewind to before the backup.           |
+  | 777777 77 777777 777 7777777           |
+18| The motor is free. Stop the tape       |
+  | 777 77777 77 77777 7777 777 7777       |
+19| there, then press SPACE.               |
+  | 777777 7777 77777 777777               |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+23| RUN/STOP: back to the menu             |
+  | ccccccccc cccc cc ccc cccc             |
+== other: F7: a good tape
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette                      Check |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| Name     test disk                     |
+  | cccc     1111 1111                     |
+ 5| Disk     1541 disk                     |
+  | cccc     1111 1111                     |
+ 6| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+17| Checking                               |
+  | 77777777                               |
+19| ⡺ The tape is good                     |
+  | d ddd dddd dd dddd                     |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+== restore: four drives
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette                    Restore |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| Name     test disk                     |
+  | cccc     1111 1111                     |
+ 5| Disk     1581 disk                     |
+  | cccc     1111 1111                     |
+ 6| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+ 8| Write it to                            |
+  | ccccc cc cc                            |
+10|   8  1541      cannot take it          |
+  |   c  cccc      cccccc cccc cc          |
+11|   9  1581      disk                    |
+  | hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh |
+12|  10  SD2IEC    image file              |
+  |  11  111111    11111 1111              |
+13|  11  CMD FD    partition or image file |
+  |  11  111 11    111111111 11 11111 1111 |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+23| + - choose  RETURN accept  S rescan    |
+  | f f ffffff  ffffff ffffff  f ffffff    |
+== restore: the third
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette                    Restore |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| Name     test disk                     |
+  | cccc     1111 1111                     |
+ 5| Disk     1581 disk                     |
+  | cccc     1111 1111                     |
+ 6| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+ 8| Write it to                            |
+  | ccccc cc cc                            |
+10|   8  1541      cannot take it          |
+  |   c  cccc      cccccc cccc cc          |
+11|   9  1581      disk                    |
+  |   1  1111      1111                    |
+12|  10  SD2IEC    image file              |
+  |  11  111111    11111 1111              |
+13|  11  CMD FD    partition or image file |
+  | hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+23| + - choose  RETURN accept  S rescan    |
+  | f f ffffff  ffffff ffffff  f ffffff    |
+== restore: to a file
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette                    Restore |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| Name     test disk                     |
+  | cccc     1111 1111                     |
+ 5| Disk     1581 disk                     |
+  | cccc     1111 1111                     |
+ 6| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+ 8| Drive    11  CMD FD                    |
+  | ccccc    11  111 11                    |
+10| A disk, or an image file?  D/I    I    |
+  | f fffff ff ff fffff fffff  fff    1    |
+12| File     disk.d81                      |
+  | cccc     11111111                      |
+14| Put the disk in, then press RETURN     |
+  | 777 777 7777 777 7777 77777 777777     |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+23| S: another drive                       |
+  | cc ccccccc ccccc                       |
+== restore: no drive can take it
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette                    Restore |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| Name     test disk                     |
+  | cccc     1111 1111                     |
+ 5| Disk     1581 disk                     |
+  | cccc     1111 1111                     |
+ 6| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+ 8| Write it to                            |
+  | ccccc cc cc                            |
+10|   8  1541      cannot take it          |
+  |   c  cccc      cccccc cccc cc          |
+11|   9  1571      cannot take it          |
+  |   c  cccc      cccccc cccc cc          |
+17| No drive here can take this disk.      |
+  | aa aaaaa aaaa aaa aaaa aaaa aaaaa      |
+18| It needs a 1581, a CMD or an SD2IEC.   |
+  | 77 77777 7 77777 7 777 77 77 7777777   |
+19| Switch one on, then look again.        |
+  | 777777 777 777 7777 7777 777777        |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+23| S: look again                          |
+  | ff ffff fffff                          |
+== restore: the wrong disk
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette                    Restore |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| Name     test disk                     |
+  | cccc     1111 1111                     |
+ 5| Disk     1571 disk, two sides          |
+  | cccc     1111 11111 111 11111          |
+ 6| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+ 8| Drive     8  1571                      |
+  | ccccc     1  1111                      |
+12| Format the disk first?     Y/N    N    |
+  | ffffff fff ffff ffffff     fff    1    |
+17| Getting the drive ready                |
+  | 7777777 777 77777 77777                |
+20| Wrong kind of disk, or too small       |
+  | aaaaa aaaa aa aaaaa aa aaa aaaaa       |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+23| RETURN: try again   S: another drive   |
+  | fffffff fff fffff   ff fffffff fffff   |
+== restore: it writes the disk
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette                    Restore |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| Name     test disk                     |
+  | cccc     1111 1111                     |
+ 5| Disk     1541 disk                     |
+  | cccc     1111 1111                     |
+ 6| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+ 8| Drive     8  1541                      |
+  | ccccc     1  1111                      |
+12| Format the disk first?     Y/N    N    |
+  | ffffff fff ffff ffffff     fff    1    |
+14| Written                                |
+  | ccccccc  jrrrrrrrrrrrrrrrrrrrrrrrrrrr  |
+17| Writing track 002 of 035               |
+  | 7777777 77777 777 77 777               |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+== restore: all of it back
+border 0, background 0, letters 16, picture 1
+ 0|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee|
+ 1| Vaultasette                    Restore |
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 2|⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢⡢|
+  |uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu|
+ 4| Name     test disk                     |
+  | cccc     1111 1111                     |
+ 5| Disk     1541 disk                     |
+  | cccc     1111 1111                     |
+ 6| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
+ 8| Drive     8  1541                      |
+  | ccccc     1  1111                      |
+12| Format the disk first?     Y/N    N    |
+  | ffffff fff ffff ffffff     fff    1    |
+14| Written                                |
+  | ccccccc  jjjjjjjjjjjjjjjjjjjjjjjjjjjj  |
+17| Writing track 035 of 035               |
+  | 7777777 77777 777 77 777               |
+19| ⡺ Done: every block written            |
+  | d ddddd ddddd ddddd ddddddd            |
+22| ⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀⡀ |
+  | bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb |
